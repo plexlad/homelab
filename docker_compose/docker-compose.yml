@@ -1,0 +1,41 @@
+services:
+  smittyville:
+    container_name: smittyville
+    restart: unless-stopped
+    image: itzg/minecraft-server:latest
+    tty: true
+    ports:
+      - "25565:25565"
+    environment:
+      EULA: "TRUE"
+      MEMORY: "2G"
+      MAX_PLAYERS: "10"
+      MOTD: "CONGRATS NATHAN FOR COMING OUT"
+      ONLINE_MODE: "false"
+      TZ: "America/Denver"
+      DIFFICULTY: "3"
+      SIMULATION_DISTANCE: "5"
+      OPS: |-
+        9dbe7552-6921-4418-a860-432a5503656b
+    volumes:
+      - "./smittyville:/data"
+  syncthing:
+    image: syncthing/syncthing
+    container_name: syncthing
+    hostname: bigkahuna
+    environment:
+      - PUID=1000
+      - PGID=1000
+    volumes:
+      - ./syncthing:/var/syncthing
+    ports:
+      - "8384:8384" # Web UI
+      - "22000:22000/tcp" # TCP file transfers
+      - "22000:22000/udp" # QUIC file transfers
+      - "21027:21027/udp" # Discovery broadcaset
+    restart: unless-stopped
+    healthcheck:
+      test: "curl -fkLsS -m 2 127.0.0.1:8384/rest/noauth/health | grep -o --color=never OK | exit 1"
+      interval: 1m
+      timeout: 10s
+      retries: 3
