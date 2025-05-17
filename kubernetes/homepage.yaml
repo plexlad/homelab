@@ -1,5 +1,5 @@
 # https://kubernetes.io/docs/concepts/configuration/configmap/
-# To configure the correct auth key for the proxy
+# To configure the correct auth key for the proxy use the following command:
 # kubectl create secret generic tailscale --from-literal=auth='PUT YOUR KEY HERE'
 apiVersion: v1
 kind: ConfigMap
