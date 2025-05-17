@@ -1,4 +1,32 @@
 # https://kubernetes.io/docs/concepts/configuration/configmap/
+# To configure the correct auth key for the proxy
+# kubectl create secret generic tailscale --from-literal=auth='PUT YOUR KEY HERE'
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: homepage-tailscale-serve
+  namespace: default
+  labels:
+    app.kubernetes.io/name: homepage-tailscale-serve
+data:
+  ts-config.json: |
+    {
+      "TCP": {
+        "80": {
+          "HTTP": true
+        }
+      },
+      "Web": {
+        "${TS_CERT_DOMAIN}:80": {
+          "Handlers": {
+            "/": {
+              "Proxy": "http://127.0.0.1:3000"
+            }
+          }
+        }
+      }
+    }
+---
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -15,28 +43,31 @@ data:
     cardBlur: sm
     background:
       image: https://w.wallhaven.cc/full/2y/wallhaven-2yp6gg.png
+    statusStyle: "dot"
   custom.css: ""
   custom.js: ""
   bookmarks.yaml: |
     - links:
       - github:
-        - abbr: GH
+        - icon: github.svg
           href: https://github.com/
       - sourcehut:
-        - abbr: SH
+        - icon: mdi-circle-outline.svg
           href: http://sr.ht
       - bluesky:
-        - abbr: BSKY
+        - icon: bluesky.svg
           href: https://deer.social
     - toastdev:
       - github:
-        - abbr: GH
+        - icon: github.svg
+          description: github.com/plexlad
           href: https://github.com/plexlad
       - sourcehut:
-        - abbr: SH
+        - icon: mdi-circle-outline.svg
+          description: sr.ht/~toastielad
           href: https://sr.ht/~toastielad
   services.yaml: |
-    - server access:
+    - Server Access:
       - bigkahuna cockpit:
           href: http://bigkahuna:9090/
           description: cockpit UI for host bigkahuna
@@ -106,7 +137,7 @@ spec:
           imagePullPolicy: Always
           env:
             - name: HOMEPAGE_ALLOWED_HOSTS
-              value: "gethomepage.dev,bigkahuna" # required, may need port. See gethomepage.dev/installation/#homepage_allowed_hosts
+              value: "gethomepage.dev,home,bigkahuna" 
           ports:
             - name: http
               containerPort: 3000
@@ -138,11 +169,46 @@ spec:
               subPath: widgets.yaml
             - mountPath: /app/config/logs
               name: logs
+        - name: tailscale-homepage-proxy
+          image: tailscale/tailscale:latest
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+            - name: TS_AUTHKEY
+              valueFrom:
+                secretKeyRef:
+                  name: tailscale
+                  key: auth
+            - name: TS_HOSTNAME
+              value: "home"
+            - name: TS_SERVE_CONFIG
+              value: /config/ts-config.json
+          securityContext:
+            capabilities:
+              add:
+                - NET_ADMIN
+          volumeMounts:
+            - name: tailscale-state
+              mountPath: /var/lib/tailscale
+            - name: tailscale-config
+              mountPath: /config/ts-config.json
+              subPath: ts-config.json
       volumes:
         - name: homepage-config
           configMap:
             name: homepage
+        - name: tailscale-config
+          configMap:
+            name: homepage-tailscale-serve
         - name: logs
+          emptyDir: {}
+        - name: tailscale-state
           emptyDir: {}
 ---
 apiVersion: v1
@@ -155,17 +221,6 @@ metadata:
 secrets:
   - name: homepage
 ---
-apiVersion: v1
-kind: Secret
-type: kubernetes.io/service-account-token
-metadata:
-  name: homepage
-  namespace: default
-  labels:
-    app.kubernetes.io/name: homepage
-  annotations:
-    kubernetes.io/service-account.name: homepage
----
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
@@ -173,6 +228,24 @@ metadata:
   labels:
     app.kubernetes.io/name: homepage
 rules:
+  # For retrieving the tailscale key
+  # and debug events
+  - apiGroups:
+      - ""
+    resources:
+      - secrets
+    verbs:
+      - get
+      - update
+  - apiGroups:
+      - ""
+    resources:
+      - events
+    verbs:
+      - get
+      - create
+      - patch
+  # Rest is for Homepage RBAC
   - apiGroups:
       - ""
     resources:
