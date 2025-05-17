@@ -6,7 +6,7 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-      service: cobblemon
+      app.kubernetes.io/name: cobblemon
   template:
     metadata:
       labels:
@@ -33,6 +33,8 @@ spec:
             - name: MAX_PLAYERS
               value: "10"
             - name: MEMORY
+              value: 8G
+            - name: INIT_MEMORY
               value: 4G
             - name: MOTD
               value: RUN
@@ -44,16 +46,17 @@ spec:
               value: "5"
             - name: TZ
               value: America/Denver
-          image: itzg/minecraft-server:latest
           ports:
             - name: minecraft
               containerPort: 25565
               protocol: TCP
           resources:
             limits:
-              memory: "4G"
+              memory: "8Gi"
+              cpu: "3"
             requests:
-              memory: "4G"
+              memory: "4Gi"
+              cpu: "1.5"
           tty: true
       restartPolicy: Always
 ---
@@ -72,6 +75,7 @@ spec:
     app.kubernetes.io/name: cobblemon
   type: ClusterIP
   ports:
-    - protocol: TCP
-      port: minecraft
+    - name: minecraft
+      protocol: TCP
+      port: 25565
       targetPort: minecraft
