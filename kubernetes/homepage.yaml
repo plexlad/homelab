@@ -66,6 +66,10 @@ data:
         - icon: mdi-circle-outline.svg
           description: sr.ht/~toastielad
           href: https://sr.ht/~toastielad
+      - tailscale:
+        - icon: tailscale.svg
+          description: tailscale login
+          href: login.tailscale.com
   services.yaml: |
     - Server Access:
       - bigkahuna cockpit:
