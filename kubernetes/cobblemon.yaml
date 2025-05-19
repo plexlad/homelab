@@ -82,8 +82,6 @@ spec:
               value: 4G
             - name: MOTD
               value: RUN
-            - name: ONLINE_MODE
-              value: "false"
             - name: OPS
               value: |
                 toastie_lad
