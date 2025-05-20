@@ -36,9 +36,9 @@ spec:
               value: "0"
             - name: MODS
               value: |
+                https://cdn.modrinth.com/data/P7dR8mSH/versions/73Q31My7/fabric-api-0.116.0%2B1.21.1.jar
                 https://cdn.modrinth.com/data/ccKDOlHs/versions/JB1fLQnc/owo-lib-0.12.15.4%2B1.21.jar
                 https://cdn.modrinth.com/data/MdwFAVRL/versions/v77SHSXW/Cobblemon-fabric-1.6.1%2B1.21.1.jar
-                https://cdn.modrinth.com/data/P7dR8mSH/versions/73Q31My7/fabric-api-0.116.0%2B1.21.1.jar
                 https://cdn.modrinth.com/data/dba1h0rW/versions/erJT1NJf/cobblemon_knowlogy-fabric-1.4.0-1.21.1.jar
                 https://cdn.modrinth.com/data/D5h9NKNI/versions/gdB0WW0x/lavender-0.1.15%2B1.21.jar
                 https://cdn.modrinth.com/data/V4OTaHaq/versions/iI7iVA6Z/knowlogy-fabric-0.8.1-1.21.1.jar
@@ -47,6 +47,12 @@ spec:
                 https://cdn.modrinth.com/data/ouNrBQtq/versions/I83OMUa2/sophisticatedbackpacks-1.21.1-3.23.4.1.96.jar
                 https://cdn.modrinth.com/data/9jxwkYQL/versions/N2PVEnm0/sophisticatedcore-1.21.1-1.2.9.3.145.jar
                 https://cdn.modrinth.com/data/ohNO6lps/versions/NqVx7ywO/ForgeConfigAPIPort-v21.1.3-1.21.1-Fabric.jar
+                https://cdn.modrinth.com/data/bI8Nt3uA/versions/YthAe9vK/cobblenav-fabric-2.2.0.jar
+                https://cdn.modrinth.com/data/SszvX85I/versions/E7BKYoDV/Cobblemon_MegaShowdown-9.6.3-release-fabric.jar
+                https://cdn.modrinth.com/data/vXREhDPP/versions/7FtlwZdD/cobbleride-fabric-0.2.5%2B1.21.1.jar
+                https://cdn.modrinth.com/data/HU6mkUZs/versions/2Z1OpNyB/tmcraft-1.4.9%2B1.6.1.jar
+                https://cdn.modrinth.com/data/LN9BxssP/versions/euSlaAtA/supermartijn642configlib-1.1.8-fabric-mc1.21.jar
+                https://cdn.modrinth.com/data/5aaWibi9/versions/JagCscwi/trinkets-3.10.0.jar
             #                https://cdn.modrinth.com/data/MdwFAVRL/versions/v77SHSXW/Cobblemon-fabric-1.6.1%2B1.21.1.jar
             #                https://cdn.modrinth.com/data/ccKDOlHs/versions/JB1fLQnc/owo-lib-0.12.15.4%2B1.21.jar
                 
