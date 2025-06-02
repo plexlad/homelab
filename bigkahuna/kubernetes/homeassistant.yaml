@@ -1,0 +1,108 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: homeassistant
+  labels: 
+    app.kubernetes.io/name: homeassistant
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: homeassistant
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: homeassistant
+    spec:
+      serviceAccountName: tailscale-proxy-sa
+      containers:
+        - image: homeassistant/home-assistant:stable
+          imagePullPolicy: Always
+          name: homeassistant
+          env:
+            - name: TZ
+              value: "America/Denver"
+          securityContext:
+            privileged: true
+          ports:
+            - containerPort: 8123
+              protocol: TCP
+          volumeMounts:
+            - name: homeassistant-config
+              mountPath: '/config'
+            - name: localtime
+              mountPath: '/etc/localtime'
+              readOnly: true
+          resources:
+            requests:
+              memory: 128Mi
+              cpu: 100m
+            limits:
+              memory: 2Gi
+              cpu: 1
+        - name: tailscale-homeassistant-proxy
+          image: tailscale/tailscale:latest
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+            - name: TS_AUTHKEY
+              valueFrom:
+                secretKeyRef:
+                  name: tailscale
+                  key: auth
+            - name: TS_HOSTNAME
+              value: "ha"
+            - name: TS_SERVE_CONFIG
+              value: /config/ts-config.json
+          securityContext:
+            capabilities:
+              add:
+                - NET_ADMIN
+          volumeMounts:
+            - name: tailscale-state
+              mountPath: /var/lib/tailscale
+            - name: tailscale-config
+              mountPath: /config/ts-config.json
+              subPath: ts-config.json
+      restartPolicy: Always
+      volumes:
+        - name: homeassistant-config
+          hostPath:
+            path: /var/lib/files/homeassistant
+        - name: localtime
+          hostPath:
+            path: /etc/localtime
+        - name: tailscale-config
+          configMap:
+            name: homeassistant-tailscale-serve
+        - name: logs
+          emptyDir: {}
+        - name: tailscale-state
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: homeassistant
+  labels:
+    app.kubernetes.io/name: homeassistant
+  annotations:
+    tailscale.com/expose: "true"
+    tailscale.com/hostname: "ha"
+spec:
+  selector:
+    app.kubernetes.io/name: homeassistant
+  ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 8123
+  type: LoadBalancer
+  loadBalancerClass: tailscale
