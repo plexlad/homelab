@@ -78,6 +78,9 @@ data:
       - home assistant:
           href: http://ha
           description: home assistant for plexlad household
+      - memos:
+          href: http://memos
+          description: simple note taking
   widgets.yaml: |
     - kubernetes:
         cluster:

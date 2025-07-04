@@ -29,3 +29,35 @@ metadata:
   name: cobblemon-storage
 provisioner: kubernetes.io/no-provisioner
 volumeBindingMode: WaitForFirstConsumer
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: memos
+  labels:
+    type: local
+spec:
+  storageClassName: memos
+  volumeMode: Filesystem
+  capacity:
+    storage: 2Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  local:
+    path: /var/lib/files/memos
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+          - key: kubernetes.io/hostname
+            operator: In
+            values:
+              - bigkahuna
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: memos
+provisioner: kubernetes.io/no-provisioner
+volumeBindingMode: WaitForFirstConsumer
