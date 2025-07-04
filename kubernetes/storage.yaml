@@ -40,7 +40,7 @@ spec:
   storageClassName: memos
   volumeMode: Filesystem
   capacity:
-    storage: 2Gi
+    storage: 1Gi
   accessModes:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
