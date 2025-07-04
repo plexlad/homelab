@@ -35,16 +35,17 @@ spec:
               value: "1000"
             - name: PGID
               value: "1000"
+            - name: MEMOS_PORT
+              value: "5230"
           volumeMounts:
             - name: data
-              mountPath: /var/opts/memos
+              mountPath: /var/opt/memos
       securityContext:
         fsGroup: 1000
       volumes:
         - name: data
           persistentVolumeClaim:
             claimName: memos
-            readOnly: false
 ---
 apiVersion: v1
 kind: Service
@@ -54,14 +55,13 @@ metadata:
     app.kubernetes.io/name: memos
   annotations:
     tailscale.com/expose: "true"
-    tailscale.com/hostname: "memos"
+    tailscale.com/expose: "memos"
 spec:
+  type: LoadBalancer
+  loadBalancerClass: tailscale
   selector:
     app.kubernetes.io/name: memos
   ports:
-    - name: http
-      port: 80
+    - port: 80
       protocol: TCP
       targetPort: 5230
-  type: LoadBalancer
-  loadBalancerClass: tailscale
