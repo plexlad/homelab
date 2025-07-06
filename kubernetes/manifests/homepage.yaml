@@ -94,7 +94,7 @@ spec:
         app.kubernetes.io/name: homepage
         app.kubernetes.io/instance: homepage-toast
     spec:
-      serviceAccountName: homepage
+      serviceAccountName: homepage-toast
       automountServiceAccountToken: true
       dnsPolicy: ClusterFirst
       enableServiceLinks: true
@@ -104,7 +104,7 @@ spec:
           imagePullPolicy: Always
           env:
             - name: HOMEPAGE_ALLOWED_HOSTS
-              value: "gethomepage.dev,home,bigkahuna" 
+              value: "home,bigkahuna,100.71.94.10"
           ports:
             - name: http
               containerPort: 3000
@@ -157,7 +157,7 @@ metadata:
     app.kubernetes.io/name: homepage
     app.kubernetes.io/instance: homepage-toast
 secrets:
-  - name: homepage
+  - name: homepage-toast
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
@@ -236,10 +236,10 @@ metadata:
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: homepage
+  name: homepage-toast
 subjects:
   - kind: ServiceAccount
-    name: homepage
+    name: homepage-toast
     namespace: default
 ---
 apiVersion: v1
