@@ -1,38 +1,11 @@
-# To configure the correct auth key for the proxy use the following command:
-# kubectl create secret generic tailscale --from-literal=auth='PUT YOUR KEY HERE'
-#apiVersion: v1
-#kind: ConfigMap
-#metadata:
-#  name: homepage-tailscale-serve
-#  namespace: default
-#  labels:
-#    app.kubernetes.io/name: homepage-tailscale-serve
-#data:
-#  ts-config.json: |
-#    {
-#      "TCP": {
-#        "80": {
-#          "HTTP": true
-#        }
-#      },
-#      "Web": {
-#        "${TS_CERT_DOMAIN}:80": {
-#          "Handlers": {
-#            "/": {
-#              "Proxy": "http://127.0.0.1:3000"
-#            }
-#          }
-#        }
-#      }
-#    }
----
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: homepage
+  name: homepage-toast
   namespace: default
   labels:
     app.kubernetes.io/name: homepage
+    app.kubernetes.io/instance: homepage-toast
 data:
   kubernetes.yaml: |
     mode: cluster
@@ -102,10 +75,11 @@ data:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: homepage
+  name: homepage-toast
   namespace: default
   labels:
     app.kubernetes.io/name: homepage
+    app.kubernetes.io/instance: homepage-toast
 spec:
   revisionHistoryLimit: 3
   replicas: 1
@@ -118,6 +92,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: homepage
+        app.kubernetes.io/instance: homepage-toast
     spec:
       serviceAccountName: homepage
       automountServiceAccountToken: true
@@ -161,40 +136,10 @@ spec:
               subPath: widgets.yaml
             - mountPath: /app/config/logs
               name: logs
-        #        - name: tailscale-homepage-proxy
-        #          image: tailscale/tailscale:latest
-        #          env:
-        #            - name: POD_NAME
-        #              valueFrom:
-        #                fieldRef:
-        #                  fieldPath: metadata.name
-        #            - name: POD_UID
-        #              valueFrom:
-        #                fieldRef:
-        #                  fieldPath: metadata.uid
-        #            - name: TS_AUTHKEY
-        #              valueFrom:
-        #                secretKeyRef:
-        #                  name: tailscale
-        #                  key: auth
-        #            - name: TS_HOSTNAME
-        #              value: "home"
-        #            - name: TS_SERVE_CONFIG
-        #              value: /config/ts-config.json
-        #          securityContext:
-        #            capabilities:
-        #              add:
-        #                - NET_ADMIN
-        #          volumeMounts:
-        #            - name: tailscale-state
-        #              mountPath: /var/lib/tailscale
-        #            - name: tailscale-config
-        #              mountPath: /config/ts-config.json
-        #              subPath: ts-config.json
       volumes:
         - name: homepage-config
           configMap:
-            name: homepage
+            name: homepage-toast
         #        - name: tailscale-config
         #          configMap:
         #            name: homepage-tailscale-serve
@@ -206,19 +151,21 @@ spec:
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: homepage
+  name: homepage-toast
   namespace: default
   labels:
     app.kubernetes.io/name: homepage
+    app.kubernetes.io/instance: homepage-toast
 secrets:
   - name: homepage
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: homepage
+  name: homepage-toast
   labels:
     app.kubernetes.io/name: homepage
+    app.kubernetes.io/instance: homepage-toast
 rules:
   # For retrieving the tailscale key
   # and debug events
@@ -282,9 +229,10 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: homepage
+  name: homepage-toast
   labels:
     app.kubernetes.io/name: homepage
+    app.kubernetes.io/instance: homepage-toast
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
@@ -297,9 +245,10 @@ subjects:
 apiVersion: v1
 kind: Service
 metadata:
-  name: homepage
+  name: homepage-toast
   labels:
     app.kubernetes.io/name: homepage
+    app.kubernetes.io/instance: homepage-toast
   annotations:
     tailscale.com/expose: "true"
     tailscale.com/hostname: "home"
@@ -307,21 +256,8 @@ spec:
   type: ClusterIP
   selector:
     app.kubernetes.io/name: homepage
+    app.kubernetes.io/instance: homepage-toast
   ports:
     - port: 80
       protocol: TCP
       targetPort: 3000
-#---
-#apiVersion: networking.k8s.io/v1
-#kind: Ingress
-#metadata:
-#  name: homepage
-#  labels:
-#    app.kubernetes.io/name: homepage
-#spec:
-#  defaultBackend:
-#    service:
-#      name: homepage
-#      port:
-#        number: 80
-#  ingressClassName: tailscale
