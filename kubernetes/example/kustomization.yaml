@@ -3,11 +3,12 @@ kind: Kustomization
 resources:
 - deployment.yaml
 - service.yaml
-commonLabels:
-  app.kubernetes.io/name: mywebapp
-  app.kubernetes.io/instance: mywebapp-forexample
-commonAnnotations:
-  app: mycustom-annotations
+labels:
+- includeSelectors: true
+  pairs:
+    app.kubernetes.io/name: mywebapp
+    app.kubernetes.io/instance: mywebapp-forexample
+    app.kubernetes.io/managed-by: kustomize
 namePrefix: "kustom-"
 nameSuffix: "-v1"
 configMapGenerator:
