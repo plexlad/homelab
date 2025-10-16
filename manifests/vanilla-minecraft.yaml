@@ -23,7 +23,7 @@ spec:
             - name: TYPE
               value: "VANILLA" # Or VANILLA, FORGE, etc.
             - name: VERSION
-              value: "1.21.5" # Use your preferred version
+              value: "1.21.10" # Use your preferred version
             - name: MEMORY
               value: "3G"
             - name: INIT_MEMORY
