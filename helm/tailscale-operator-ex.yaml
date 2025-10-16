@@ -1,0 +1,31 @@
+oauth:
+  clientId: "YOUR_CLIENT_ID"
+  clientSecret: "YOUR_CLIENT_SECRET"
+
+operatorConfig:
+  hostname: "tailscale-operator"
+  logging: "info"
+  
+  defaultTags:
+    - "tag:k8s-operator"
+
+proxyConfig:
+  image:
+    repo: tailscale/tailscale
+    tag: "stable"
+  
+  defaultTags:
+    - "tag:k8s"
+  
+  firewallMode: "auto"
+
+apiServerProxyConfig:
+  mode: "noauth"  # or "true" to enable
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi

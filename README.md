@@ -13,10 +13,18 @@ Hosts:
     - 128GB of storage (cluster storage until I configure NFS)
 
 File structure:
-- kubernetes/: My kubernetes related manifests. Everything has been migrated here.
-  - manifests/: Anything that is not declared in a folder (through kustomize
-    for example) and declared through `kubectl apply -f ...`
-  - \*/: Kustomize directories declared through `kubectl apply -k ...`
+- manifests/: Anything that is not declared in a folder (through kustomize
+  for example) and declared through `kubectl apply -f manifests/...`
+- kustomize/: Kustomize directories declared through `kubectl apply -k kustomize/...`
+- helm/: 
+
+## Scripts
+
+Any file name ending with -ex should be modified accordingly (for secrets and
+such). Folders may contain scripts (use chmod +x ... to run):
+
+- helm/add_repos.sh: Installs the helm repos using a script! Still need to manually
+    use the helm value yaml's.
 
 ## Useful commands
 
