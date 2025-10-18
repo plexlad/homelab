@@ -1,0 +1,82 @@
+image:
+  tag: v1.117.0
+
+immich:
+  persistence:
+    library:
+      existingClaim: immich
+
+controllers:
+  main:
+    containers:
+      main:
+        image:
+          tag: v2.0.0
+        env:
+          DB_HOSTNAME: immich-database-rw
+          DB_PORT: "5432"
+          DB_USERNAME:
+            valueFrom:
+              secretKeyRef:
+                name: immich-db-secret
+                key: username
+          DB_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: immich-db-secret
+                key: password
+          DB_DATABASE_NAME: immich
+          REDIS_HOSTNAME: '{{ printf "%s-valkey" .Release.Name }}'
+          REDIS_PORT: "6379"
+          IMMICH_MACHINE_LEARNING_URL: '{{ printf "http://%s-machine-learning:3003" .Release.Name }}'
+
+valkey:
+  enabled: true
+  persistence:
+    data:
+      enabled: true
+      size: 1Gi
+      type: emptyDir # can be a pvc for consistency
+      accessMode: ReadWriteOnce
+      # storageClass: your-class
+
+server:
+  enabled: true
+  ingress:
+    main:
+      enabled: false
+  service:
+    main:
+      type: LoadBalancer
+      loadBalancerClass: tailscale
+      annotations:
+        tailscale.com/expose: "true"
+        tailscale.com/hostname: "immich"
+      ports:
+        http:
+          enabled: true
+          targetPort: 2283
+          port: 80
+  resources:
+    requests:
+      cpu: 500m
+      memory: 2Gi
+    limits:
+      cpu: 1000m
+      memory: 4Gi
+
+machine-learning:
+  enabled: true
+  persistence:
+    cache:
+      enabled: true
+      size: 10Gi
+      type: emptyDir # change this if wou want to keep machine models
+      accessMode: ReadWriteMany
+  resources:
+    requests:
+      cpu: 500m
+      memory: 2Gi
+    limits:
+      cpu: 4000m
+      memory: 8Gi

@@ -2,13 +2,18 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: memos
+  labels:
+    app.kubernetes.io/name: memos
 spec:
   accessModes:
-    - ReadWriteOnce
+    - ReadWriteMany
   resources:
     requests:
       storage: 1Gi
-  storageClassName: memos
+  storageClassName: ""
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: memos
 ---
 apiVersion: apps/v1
 kind: Deployment

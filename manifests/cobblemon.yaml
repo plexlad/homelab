@@ -143,11 +143,14 @@ metadata:
   name: cobblemon
 spec:
   accessModes:
-    - ReadWriteOnce
-  storageClassName: cobblemon-storage
+    - ReadWriteMany
   resources:
     requests:
       storage: 20Gi
+  storageClassName: ""
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cobblemon
 ---
 apiVersion: v1
 kind: Service

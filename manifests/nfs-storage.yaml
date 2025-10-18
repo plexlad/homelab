@@ -1,0 +1,83 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: cobblemon
+  labels:
+    app.kubernetes.io/name: cobblemon
+    type: nfs
+spec:
+  volumeMode: Filesystem
+  capacity:
+    storage: 20Gi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  nfs:
+    server: 100.71.139.6
+    path: /export/data/cobblemon
+  mountOptions:
+    - hard
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: memos
+  labels:
+    apps.kubernetes.io/name: memos
+    type: nfs
+spec:
+  volumeMode: Filesystem
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  nfs:
+    server: 100.71.139.6
+    path: /export/data/memos
+  mountOptions:
+    - hard
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: immich
+  namespace: immich
+  labels:
+    app.kubernetes.io/name: immich
+    type: nfs
+spec:
+  volumeMode: Filesystem
+  capacity:
+    storage: 500Gi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  nfs:
+    server: 100.71.139.6
+    path: /export/data/immich
+  mountOptions:
+    - hard
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: immich-database-1
+  labels:
+    app.kubernetes.io/name: immich
+    type: nfs
+spec:
+  capacity:
+    storage: 40Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  nfs:
+    server: 100.71.139.6
+    path: /export/data/immich-db
+  mountOptions:
+    - hard
+  claimRef:
+    namespace: immich
+    name: immich-database-1

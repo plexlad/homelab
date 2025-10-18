@@ -10,7 +10,8 @@ Hosts:
     - Intel(R) Core(TM) i7-2600 CPU @ 3.40GHz
     - 8 Cores
     - 24Gb of RAM
-    - 128GB of storage (cluster storage until I configure NFS)
+    - 128GB of storage 
+    - 2TB shared over NFS (main storage for the k3s)
 
 File structure:
 - manifests/: Anything that is not declared in a folder (through kustomize
@@ -22,13 +23,16 @@ File structure:
 ## Scripts
 
 Any file name ending with -ex should be modified accordingly (for secrets and
-such). Remember that Folders may contain scripts (use chmod +x ... if it does
-not work):
+such). Apply storage claims in the style of nfs-storage.yaml in manifests! 
+Remember that Folders may contain scripts (use chmod +x ... if it does not work):
 
 - helm/add_all_repos.sh: Installs relevent repos and attempts to install repos
     (without the -ex suffix, so modify those files first)!
 - helm/add_repos.sh: Installs the helm repos using a script! Still need to manually
     use the helm value yaml's.
+
+Remember that you need to set up a service for immich. I use tailscale with the
+operator in manifests/immich-service.yaml.
 
 ## Useful commands
 
