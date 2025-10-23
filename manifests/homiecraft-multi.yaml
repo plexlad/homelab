@@ -1,0 +1,178 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: homiecraft
+  labels:
+    app.kubernetes.io/name: homiecraft
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 20Gi
+  storageClassName: ""
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: homiecraft
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: homiecraft
+  labels:
+    app.kubernetes.io/name: homiecraft
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: homiecraft
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: homiecraft
+    spec:
+      containers:
+        - name: homiecraft
+          image: itzg/minecraft-server:latest
+          env:
+            - name: VERSION
+              value: "1.20.1"
+            - name: TYPE
+              value: FABRIC
+            - name: USE_AIKAR_FLAGS
+              value: "true"
+            - name: MAX_TICK_TIME
+              value: "60000"
+            - name: NETWORK_COMPRESSION_THRESHOLD
+              value: "256"
+            - name: WORLD_TYPE
+              value: "biomesoplenty"
+            - name: MODRINTH_PROJECTS
+              value: |
+                fabric-api
+                sodium
+                lithium
+                iris
+                starlight
+                biomes-o-plenty
+                countereds-terrain-slabs
+                levelz
+                jobsaddon
+                levelz-additions
+                aquamirae
+                archers
+                death-knights
+                jewelry
+                paladins-and-priests
+                rogues-and-warriors
+                wizards
+                better-archeology
+                betterend
+                betternether
+                bosses-of-mass-destruction
+                deeperdarker
+                immersive-armors
+                inmis
+                inmisaddon
+                knight-quest
+                mutant-monsters
+                mariums-soulslike-weaponry
+                voidtotem
+                echo-chest
+                sophisticated-storage-(unofficial-fabric-port)
+                adventurez
+                voidz
+                dungeonz
+                environmentz
+                rpgdifficulty
+                rpg-origins
+                when-dungeons-arise
+                when-dungeons-arise-seven-seas
+                yungs-api
+                yungs-better-nether-fortresses
+                yungs-better-ocean-monuments
+                yungs-better-dungeons
+                yungs-better-mineshafts
+                yungs-better-jungle-temples
+                yungs-better-end-island
+                yungs-better-strongholds
+                yungs-better-witch-huts
+                yungs-bridges
+                yungs-better-desert-temples
+                yungs-extras
+                veinminer
+                artifacts
+                artifactz
+                countereds-settlement-roads
+                table-top-craft
+            - name: MODRINTH_DOWNLOAD_DEPENDENCIES
+              value: "required"
+            - name: MODRINTH_ALLOWED_VERSION_TYPE
+              value: "beta"
+            - name: VANILLA_TWEAKS_SHARECODE
+              value: ibWjTp,20svir
+            - name: DIFFICULTY
+              value: "3"
+            - name: EULA
+              value: "TRUE"
+            - name: MAX_PLAYERS
+              value: "3"
+            - name: INIT_MEMORY
+              value: 1G
+            - name: MAX_MEMORY
+              value: 4G
+            - name: MOTD
+              value: "ho's before me... wait"
+            - name: OPS
+              value: |
+                toastie_lad
+                Wifles5408
+            - name: SIMULATION_DISTANCE
+              value: "8"
+            - name: VIEW_DISTANCE
+              value: "16"
+            - name: TZ
+              value: America/Denver
+            - name: SPAWN_PROTECTION
+              value: "0"
+          ports:
+            - name: minecraft
+              containerPort: 25565
+              protocol: TCP
+          volumeMounts:
+            - name: homiecraft
+              mountPath: "/data"
+          resources:
+            limits:
+              memory: "4Gi"
+              cpu: "2"
+            requests:
+              memory: "1Gi"
+              cpu: "1"
+          tty: true
+      volumes:
+        - name: homiecraft
+          persistentVolumeClaim:
+            claimName: homiecraft
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: homiecraft
+  namespace: default
+  labels:
+    app.kubernetes.io/name: homiecraft
+    component: service
+  annotations:
+    tailscale.com/expose: "true"
+    tailscale.com/hostname: homiecraft
+spec:
+  selector:
+    app.kubernetes.io/name: homiecraft
+  type: ClusterIP
+  ports:
+    - name: minecraft
+      protocol: TCP
+      port: 25565
+      targetPort: minecraft

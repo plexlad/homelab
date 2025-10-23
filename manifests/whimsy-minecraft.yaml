@@ -1,0 +1,195 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: whimsy-mc-data
+  labels:
+    app.kubernetes.io/name: whimsy-mc
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 20Gi
+  storageClassName: ""
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: whimsy-mc
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: whimsy-mc
+  labels:
+    app.kubernetes.io/name: whimsy-mc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: whimsy-mc
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: whimsy-mc
+    spec:
+      containers:
+        - name: whimsy-mc
+          image: itzg/minecraft-server:latest
+          env:
+            - name: TYPE
+              value: FORGE
+            - name: MODRINTH_DEFAULT_VERSION_TYPE
+              value: "release"
+            - name: VERSION
+              value: "1.20.1"
+            - name: SPAWN_PROTECTION
+              value: "0"
+            - name: LEVEL_TYPE
+              value: biomesoplenty
+            - name: ENABLE_ROLLING_LOGS
+              value: "true"
+            - name: USE_AIKAR_FLAGS
+              value: "true"
+            - name: MAX_TICK_TIME
+              value: "60000"
+            - name: NETWORK_COMPRESSION_THRESHOLD
+              value: "256"
+            - name: MODS
+              value: |
+                https://cdn.modrinth.com/data/YP9DjOvN/versions/hVGjsZK7/tetra-1.20.1-6.11.0.jar
+                https://cdn.modrinth.com/data/rTvWs5Jz/versions/ylknRMaS/tetracelium-1.20.1-1.3.1.jar
+                https://cdn.modrinth.com/data/HWHl8Evb/versions/8CZJ2gLR/mutil-1.20.1-6.2.0.jar
+                https://cdn.modrinth.com/data/TVhC6ZPD/versions/RMrGkuN3/tetrasdelight-1.20.1-1.jar
+                https://cdn.modrinth.com/data/u6dRKJwZ/versions/zzpNSbJZ/jei-1.20.1-forge-15.20.0.116.jar
+                https://cdn.modrinth.com/data/nvQzSEkH/versions/LecuGude/Jade-1.20.1-Forge-11.13.2.jar
+                https://cdn.modrinth.com/data/xuDOzCLy/versions/AvIT9ADi/JadeAddons-1.20.1-Forge-5.5.0.jar
+                https://cdn.modrinth.com/data/EltpO5cN/versions/pvIQeqjt/lootr-forge-1.20-0.7.35.93.jar
+                https://cdn.modrinth.com/data/HXF82T3G/versions/jxUqRzSD/BiomesOPlenty-forge-1.20.1-19.0.0.96.jar
+                https://cdn.modrinth.com/data/2cMuAZAp/versions/XoIASRVU/alexsmobs-1.22.9.jar
+                https://cdn.modrinth.com/data/ePCzRQkj/versions/tLGvZFeu/hearth_and_home-forge-1.20.1-2.0.3.jar
+                https://cdn.modrinth.com/data/OSDpLd82/versions/zGMhmLYb/bbb-1.20.1-forge-1.1.1.jar
+                https://cdn.modrinth.com/data/ulloLmqG/versions/S9tNKT5R/another_furniture-forge-1.20.1-3.0.4.jar
+                https://cdn.modrinth.com/data/UnAEo77V/versions/kWx3d6G0/cluttered-2.1-1.20.1.jar
+                https://cdn.modrinth.com/data/R2OftAxM/versions/8rPF1pFi/FarmersDelight-1.20.1-1.2.9.jar
+                https://cdn.modrinth.com/data/Q2OqKxDG/versions/OYPnvpWF/BetterAdvancements-1.20.1-0.3.2.161.jar
+                https://cdn.modrinth.com/data/OhduvhIc/versions/XmveddzV/veinminer-1.1.0.jar
+                https://cdn.modrinth.com/data/fPetb5Kh/versions/Og40jCNX/NaturesCompass-1.20.1-1.11.2-forge.jar
+                https://cdn.modrinth.com/data/QWfaJXEc/versions/kA7X98r6/farmers-cutting-biomes-o-plenty-1.0.0.jar
+                https://cdn.modrinth.com/data/TyCTlI4b/versions/CC5uOKlH/sophisticatedbackpacks-1.20.1-3.24.10.1404.jar
+                https://cdn.modrinth.com/data/6VTyLLiG/versions/3bKyMLgh/pizzadelight-1.20.1-1.0.2.jar
+                https://cdn.modrinth.com/data/TKB6INcv/versions/Hw2aD01e/ars_nouveau-1.20.1-4.12.7-all.jar
+                https://cdn.modrinth.com/data/NvdzrQE6/versions/nE29cWg1/Choups%20Drakvyrn%20Mod%20for%201.20.1%20%28v2.5.5%29.jar
+                https://cdn.modrinth.com/data/DjLobEOy/versions/7ZwnSrVW/Towns-and-Towers-1.12-Fabric%2BForge.jar
+                https://cdn.modrinth.com/data/cl223EMc/versions/DOsSK4NK/cristellib-1.1.6-forge.jar
+                https://cdn.modrinth.com/data/ZYgyPyfq/versions/h4m8J7w8/YungsExtras-1.20-Forge-4.0.3.jar
+                https://cdn.modrinth.com/data/t5FRdP87/versions/mwlYB7rq/YungsBetterWitchHuts-1.20-Forge-3.0.3.jar
+                https://cdn.modrinth.com/data/Ua7DFN59/versions/PJOYAmAs/YungsApi-1.20-Forge-4.0.6.jar
+                https://cdn.modrinth.com/data/HjmxVlSr/versions/kVO57zxB/YungsBetterMineshafts-1.20-Forge-4.0.4.jar
+                https://cdn.modrinth.com/data/kidLKymU/versions/rwiShgsc/YungsBetterStrongholds-1.20-Forge-4.0.3.jar
+                https://cdn.modrinth.com/data/XNlO7sBv/versions/lRK2ZA9U/YungsBetterDesertTemples-1.20-Forge-3.0.3.jar
+                https://cdn.modrinth.com/data/3dT9sgt4/versions/SN4iZ7wf/YungsBetterOceanMonuments-1.20-Forge-3.0.4.jar
+                https://cdn.modrinth.com/data/Ht4BfYp6/versions/KgO1gfM2/YungsBridges-1.20-Forge-4.0.3.jar
+                https://cdn.modrinth.com/data/8QHjGuhP/versions/lIfoL7Bl/DynamicTreesBOP-1.20.1-3.3.3.jar
+                https://cdn.modrinth.com/data/vdjF5PL5/versions/JmNKkurv/DynamicTrees-1.20.1-1.4.5.jar
+                https://cdn.modrinth.com/data/jJfV67b1/versions/oD1qDb1C/citadel-2.6.2-1.20.1.jar
+                https://cdn.modrinth.com/data/kkmrDlKT/versions/zGconCHG/TerraBlender-forge-1.20.1-3.0.1.10.jar
+                https://cdn.modrinth.com/data/vvuO3ImH/versions/IPQlZkz1/curios-forge-5.14.1%2B1.20.1.jar
+                https://cdn.modrinth.com/data/fNM5n4ac/versions/AceVCnDW/DragNs_Livestock_Overhaul-1.20.1-3.2.2.jar
+                https://cdn.modrinth.com/data/XqLf23UD/versions/OjvQzLId/DragNs_Pet_Overhaul-1.20.1-1.9.jar
+                https://cdn.modrinth.com/data/s3dmwKy5/versions/pYPZ5MNI/GlitchCore-forge-1.20.1-0.0.1.1.jar
+                https://cdn.modrinth.com/data/nmoqTijg/versions/Zcs5W3Dd/sophisticatedcore-1.20.1-1.2.105.1230.jar
+                https://cdn.modrinth.com/data/nU0bVIaL/versions/8Qyw08ld/Patchouli-1.20.1-84.1-FORGE.jar
+                https://cdn.modrinth.com/data/codAaoxh/versions/UhRAdyzr/midnightlib-forge-1.4.2.jar
+                https://cdn.modrinth.com/data/yE4MbG65/versions/h9trYS7V/c2meF-0.2.0%2Balpha.12-all.jar
+            - name: CURSEFORGE_FILES
+              # ars-armiger
+              # performant
+              # tetra-view (client)
+              value: |
+                jei-tetra
+                tetranomicon
+                monsters-girls-witchy-stuff
+                ai-improvements
+                dynamic-view
+                ferritecore
+                spark
+                modernfix
+                cupboard
+            - name: CF_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: curseforge-api
+                  key: api-key
+            - name: VANILLA_TWEAKS_SHARECODE
+              value: ibWjTp,20svir
+            - name: DIFFICULTY
+              value: "3"
+            - name: EULA
+              value: "TRUE"
+            - name: MAX_PLAYERS
+              value: "5"
+            - name: MEMORY
+              value: 8G
+            - name: INIT_MEMORY
+              value: 4G
+            - name: MOTD
+              value: "I pissed the bed again"
+            - name: OPS
+              value: |
+                toastie_lad
+                Wifles5408
+            - name: SIMULATION_DISTANCE
+              value: "6"
+            - name: VIEW_DISTANCE
+              value: "16"
+            - name: TZ
+              value: America/Denver
+            - name: SPAWN_PROTECTION
+              value: "0"
+          ports:
+            - name: minecraft
+              containerPort: 25565
+              protocol: TCP
+            - name: voice-chat
+              containerPort: 24454
+              protocol: UDP
+          volumeMounts:
+            - name: whimsy-mc-data
+              mountPath: "/data"
+          resources:
+            limits:
+              memory: "9Gi"
+              cpu: "2"
+            requests:
+              memory: "5Gi"
+              cpu: "1"
+          tty: true
+      volumes:
+        - name: whimsy-mc-data
+          persistentVolumeClaim:
+            claimName: whimsy-mc-data
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: whimsy-mc
+  namespace: default
+  labels:
+    app.kubernetes.io/name: whimsy-mc
+    component: service
+  annotations:
+    tailscale.com/expose: "true"
+    tailscale.com/hostname: whimsy
+spec:
+  selector:
+    app.kubernetes.io/name: whimsy-mc
+  type: ClusterIP
+  ports:
+    - name: minecraft
+      protocol: TCP
+      port: 25565
+      targetPort: minecraft
+    - name: voice-chat
+      protocol: UDP
+      port: 24454
+      targetPort: voice-chat

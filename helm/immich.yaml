@@ -32,6 +32,14 @@ controllers:
 
 valkey:
   enabled: true
+  controllers:
+    main:
+      containers:
+        main:
+          image:
+            repository: docker.io/valkey/valkey
+            tag: 8.1.4-alpine
+            pullPolicy: IfNotPresent
   persistence:
     data:
       enabled: true
