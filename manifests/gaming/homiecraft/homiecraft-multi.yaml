@@ -54,12 +54,29 @@ spec:
                 lithium
                 iris
                 starlight
+                c2me-fabric
+                ferrite-core
+                spark
+                debugify
+                no-telemetry
+                chunky
                 biomes-o-plenty
                 countereds-terrain-slabs
                 levelz
                 jobsaddon
+                nameplate
+                backslot
+                travelerz
+                villagerquests
+                villagertradefix
                 levelz-additions
+                rpg-series-compat-levelz
                 aquamirae
+                gazebos
+                better-combat
+                combat-roll
+                arsenal-rpg-series
+                skill-tree
                 archers
                 death-knights
                 jewelry
@@ -85,9 +102,11 @@ spec:
                 dungeonz
                 environmentz
                 rpgdifficulty
-                rpg-origins
+                dungeon-difficulty
                 when-dungeons-arise
                 when-dungeons-arise-seven-seas
+                towns-and-towers
+                villages-and-pillages
                 yungs-api
                 yungs-better-nether-fortresses
                 yungs-better-ocean-monuments
@@ -103,8 +122,69 @@ spec:
                 veinminer
                 artifacts
                 artifactz
+                trinkets
+                bewitchment
+                bewitchmentz
+                bcbc
                 countereds-settlement-roads
                 table-top-craft
+                natures-compass
+                bodies-bodies
+                recovery-compass+
+                clumps
+                disenchanter
+                farmers-delight
+                brewin-and-chewin
+                bundled-delight
+                farmers-respite
+                miners-delight-refabricated
+                farmers-delightz
+                farmers-delight-compat
+                lets-do-farm-and-charm
+                lets-do-brewery-farmcharm-compat
+                lets-do-vinery
+                lets-do-addon-compat
+                lets-do-compat-levelz
+                spice-of-fabric
+                hephaestus
+                immersive-melodies
+                small-ships
+            # Are these mods a good combo?
+              # what about difficulty scaling: rpgdifficulty/dungeon-difficulty
+              # do we need datapacks for compatibility
+              # are all of these compatible with worldgen
+              # level locking philosophy
+              # are bodies and recovery compass+ compatible?
+              # invulnerability frames with dashing?
+              # add a welcome screen/custom (FancyMenu?)
+              # set up villager quests for dope items/beginner stuff?
+              # levelz datapack for tinkers construct (hephaestus)
+              # levelz datapack for farmers delight addons
+              # levelz compat for [let's do] mods
+              # levelz support for small-ships
+              # levelz support for spice of fabric (lock food boxes at levels)
+              # what about blimps/fantasy aircraft
+              # determine other levelz compat
+              # consider lootr for options
+              # make dungeonz dungeons
+              #
+              #
+              # classes
+              # bard class with levelz support (horns/buffs support)
+              # druid class (with shapeshifting) (bewitchment mod?)
+              #
+              # other notes
+              # farmersdelight/let do
+              # Crafting Recipes: Lock brewing stations, kegs, kettles behind
+              # Brewing or Smithing skills
+              # Usage Requirements: Lock ability to use brewing equipment
+              # behind skill levels
+              # Recipe Access: Lock advanced brew recipes behind higher skill
+              # thresholds
+              # Item Requirements: Lock consumption of high-quality brews behind Constitution/Health skills
+              # potentially add seperate skill tree for brewing/making skills?
+              # this would be more intuitive than having the book, thought it
+              # has to be in the style of rpg series skill trees
             - name: MODRINTH_DOWNLOAD_DEPENDENCIES
               value: "required"
             - name: MODRINTH_ALLOWED_VERSION_TYPE
@@ -122,7 +202,7 @@ spec:
             - name: MAX_MEMORY
               value: 4G
             - name: MOTD
-              value: "ho's before me... wait"
+              value: ""
             - name: OPS
               value: |
                 toastie_lad

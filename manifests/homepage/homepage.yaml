@@ -14,7 +14,7 @@ data:
     description: plexlad and co utils
     cardBlur: sm
     background:
-      image: https://w.wallhaven.cc/full/4g/wallhaven-4gd6rl.jpg
+      image: https://64.media.tumblr.com/78cb69bc68c06912322f9728c80e96fd/72c2e27e7caa96e8-18/s1280x1920/cce87c18b3d55e93cf1ed0d65a8f5582cb175af0.jpg
     statusStyle: "dot"
   custom.css: ""
   custom.js: ""
@@ -44,16 +44,13 @@ data:
           href: https://login.tailscale.com
   services.yaml: |
     - server access:
-      - bigkahuna cockpit:
-          href: http://bigkahuna:9090/
-          description: cockpit UI for host bigkahuna
+      - argocd:
+          href: https://argocd
+          description: continuous delivery tool for the cluster
     - services:
       - home assistant:
           href: http://ha
           description: home assistant for plexlad household
-      - memos:
-          href: http://memos
-          description: simple note taking
   widgets.yaml: |
     - kubernetes:
         cluster:

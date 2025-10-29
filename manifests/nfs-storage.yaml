@@ -121,3 +121,23 @@ spec:
     path: /export/data/homiecraft
   mountOptions:
     - hard
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: chill-mc
+  labels:
+    app.kubernetes.io/name: chill-mc
+    type: nfs
+spec:
+  volumeMode: Filesystem
+  capacity:
+    storage: 20Gi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  nfs:
+    server: 100.71.139.6
+    path: /export/data/chill-mc
+  mountOptions:
+    - hard
