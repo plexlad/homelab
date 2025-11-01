@@ -14,15 +14,15 @@ patches:
       kind: PersistentVolume
       name: minecraft
     patch: |-
-  - op: replace
-    path: /spec/nfs/server
-    value: "100.71.139.6"
-  - op: replace
-    path: /spec/nfs/path
-    value: "/export/data/chill-mc"
-  - op: replace
-    path: /spec/capacity/storage
-    value: "20Gi"
+      - op: replace
+        path: /spec/nfs/server
+        value: "100.71.139.6"
+      - op: replace
+        path: /spec/nfs/path
+        value: "/export/data/chill-mc"
+      - op: replace
+        path: /spec/capacity/storage
+        value: "20Gi"
   - target:
       kind: Deployment
       name: mc-server
