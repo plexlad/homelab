@@ -1,0 +1,93 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: default
+namePrefix: chill-
+resources:
+  - ../../base
+commonLabels:
+  app.kubernetes.io/name: chill-mc
+patches:
+  - target:
+      kind: Deployment
+      name: mc-server
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/env
+        value:
+          - name: TYPE
+            value: FTBA
+          - name: FTB_MODPACK_ID
+            value: "125"
+          - name: CF_SLUG
+            value: ftb-evolution
+          - name: CF_API_KEY
+            valueFrom:
+              secretKeyRef:
+                name: curseforge-api
+                key: api-key
+          - name: MAX_TICK_TIME
+            value: "60000"
+          - name: NETWORK_COMPRESSION_THRESHOLD
+            value: "256"
+          - name: VANILLA_TWEAKS_SHARECODE
+            value: ibWjTp,20svir
+          - name: DIFFICULTY
+            value: "2"
+          - name: EULA
+            value: "TRUE"
+          - name: MAX_PLAYERS
+            value: "1"
+          - name: INIT_MEMORY
+            value: 6G
+          - name: MAX_MEMORY
+            value: 8G
+          - name: MOTD
+            value: "hope this works"
+          - name: OPS
+            value: |
+              toastie_lad
+          - name: SIMULATION_DISTANCE
+            value: "8"
+          - name: VIEW_DISTANCE
+            value: "16"
+          - name: TZ
+            value: America/Denver
+          - name: SPAWN_PROTECTION
+            value: "0"
+          - name: DEBUG
+            value: "true"
+          - name: DEBUG_EXEC
+            value: "true"
+          - name: CF_PARALLEL_DOWNLOADS
+            value: "4"
+          - name: CF_DOWNLOAD_TIMEOUT
+            value: "300"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources
+        value:
+          limits:
+            memory: "10Gi"
+            cpu: "4000m"
+          requests:
+            memory: "6Gi"
+            cpu: "2000m"
+  
+  # Patch the service with tailscale hostname
+  - target:
+      kind: Service
+      name: mc-server
+    patch: |-
+      - op: add
+        path: /metadata/annotations/tailscale.com~1hostname
+        value: chillcraft
+  
+  # Patch PVC with selector
+  - target:
+      kind: PersistentVolumeClaim
+      name: mc-data
+    patch: |-
+      - op: add
+        path: /spec/selector
+        value:
+          matchLabels:
+            app.kubernetes.io/name: chill-mc

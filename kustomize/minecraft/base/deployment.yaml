@@ -1,0 +1,74 @@
+# base/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: minecraft
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: minecraft
+  template:
+    metadata:
+      labels:
+        app: minecraft
+    spec:
+      containers:
+      - name: minecraft
+        image: itzg/minecraft-server:latest
+        ports:
+        - containerPort: 25565
+          name: minecraft
+        env:
+        - name: EULA
+          value: "TRUE"
+        - name: TZ
+          value: America/Denver
+        - name: TYPE
+          value: "VANILLA"
+        - name: MEMORY
+          value: "2G"
+        - name: MAX_MEMORY
+          value: 4G
+        ports:
+        - name: minecraft
+          containerPort: 25565
+          protocol: TCP
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        resources:
+          limits:
+            memory: "5Gi"
+            cpu: "1000m"
+          requests:
+            memory: "3Gi"
+            cpu: "500m"
+        startupProbe:
+          exec:
+            command:
+            - mc-monitor
+            - status
+            - --host
+            - localhost
+          initialDelaySeconds: 60
+          periodSeconds: 10
+          failureThreshold: 60
+          timeoutSeconds: 5
+        livenessProbe:
+          exec:
+            command:
+            - mc-monitor
+            - status
+            - --host
+            - localhost
+          initialDelaySeconds: 300
+          periodSeconds: 30
+          failureThreshold: 3
+          timeoutSeconds: 5
+        tty: true
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: minecraft-data
+      restartPolicy: Always
