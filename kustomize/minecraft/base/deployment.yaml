@@ -16,9 +16,6 @@ spec:
       containers:
       - name: minecraft
         image: itzg/minecraft-server:latest
-        ports:
-        - containerPort: 25565
-          name: minecraft
         env:
         - name: EULA
           value: "TRUE"

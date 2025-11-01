@@ -8,7 +8,6 @@ metadata:
     component: service
   annotations:
     tailscale.com/expose: "true"
-    tailscale.com/hostname: minecraft
 spec:
   selector:
     app.kubernetes.io/name: minecraft
