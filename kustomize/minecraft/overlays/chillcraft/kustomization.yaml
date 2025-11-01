@@ -5,7 +5,9 @@ namePrefix: chill-
 resources:
   - ../../base
 labels:
-  app.kubernetes.io/name: chill-mc
+- includeSelectors: true
+  pairs:
+    app.kubernetes.io/name: chill-mc
 patches:
   - target:
       kind: Deployment
