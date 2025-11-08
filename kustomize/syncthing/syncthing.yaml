@@ -127,12 +127,12 @@ spec:
             limits:
               memory: 2Gi
               cpu: "1000m"
-          livenessProbe:
-            httpGet:
-              path: /rest/system/ping
-              port: 8384
-            initialDelaySeconds: 30
-            periodSeconds: 30
+          #livenessProbe:
+          #  httpGet:
+          #    path: /rest/system/ping
+          #    port: 8384
+          #  initialDelaySeconds: 30
+          #  periodSeconds: 30
       restartPolicy: Always
       volumes:
         - name: config
