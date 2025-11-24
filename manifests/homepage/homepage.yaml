@@ -42,6 +42,10 @@ data:
         - icon: tailscale.svg
           description: tailscale login
           href: https://login.tailscale.com
+      - syncthing:
+        - icon: syncthing.svg
+          description: local syncthing
+          href: http://localhost:8384
   services.yaml: |
     - server access:
       - argocd:
@@ -51,6 +55,12 @@ data:
       - home assistant:
           href: http://ha
           description: home assistant for plexlad household
+      - syncthing:
+          href: http://syncthing:8384
+          description: hosted syncthing
+      - immich:
+          href: http://immich
+          description: image sync service
   widgets.yaml: |
     - kubernetes:
         cluster:
