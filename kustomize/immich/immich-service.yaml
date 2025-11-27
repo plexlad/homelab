@@ -1,13 +1,12 @@
-#---
-#apiVersion: v1
-#kind: Secret
-#metadata:
-#  name: immich-db-secret
-#  namespace: immich
-#type: Opaque
-#stringData:
-#  password: "{{ randAlphaNum 16 | quote }}"
-#  username: "immich"
+apiVersion: v1
+kind: Secret
+metadata:
+  name: immich-db-secret
+  namespace: immich
+type: Opaque
+stringData:
+  password: my-dope-ass-password
+  username: immich
 ---
 apiVersion: v1
 kind: PersistentVolume
