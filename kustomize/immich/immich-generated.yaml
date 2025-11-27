@@ -129,14 +129,14 @@ spec:
             valueFrom:
               secretKeyRef:
                 key: password
-                name: immich-db-secret
+                name: immich-db-app-user
           - name: DB_PORT
             value: "5432"
           - name: DB_USERNAME
             valueFrom:
               secretKeyRef:
                 key: username
-                name: immich-db-secret
+                name: immich-db-app-user
           - name: HF_XET_CACHE
             value: /cache/huggingface-xet
           - name: IMMICH_MACHINE_LEARNING_URL
@@ -236,14 +236,14 @@ spec:
             valueFrom:
               secretKeyRef:
                 key: password
-                name: immich-db-secret
+                name: immich-db-app-user
           - name: DB_PORT
             value: "5432"
           - name: DB_USERNAME
             valueFrom:
               secretKeyRef:
                 key: username
-                name: immich-db-secret
+                name: immich-db-app-user
           - name: IMMICH_MACHINE_LEARNING_URL
             value: http://immich-app-machine-learning:3003
           - name: REDIS_HOSTNAME
@@ -336,14 +336,14 @@ spec:
             valueFrom:
               secretKeyRef:
                 key: password
-                name: immich-db-secret
+                name: immich-db-app-user
           - name: DB_PORT
             value: "5432"
           - name: DB_USERNAME
             valueFrom:
               secretKeyRef:
                 key: username
-                name: immich-db-secret
+                name: immich-db-app-user
           - name: IMMICH_MACHINE_LEARNING_URL
             value: http://immich-app-machine-learning:3003
           - name: REDIS_HOSTNAME
