@@ -1,9 +1,9 @@
 apiVersion: v1
 kind: Secret
 metadata:
-  name: immich-db-secret
+  name: immich-db-app-user
   namespace: immich
-type: Opaque
+type: kubernetes.io/basic-auth
 stringData:
   password: my-dope-ass-password
   username: immich
@@ -52,6 +52,8 @@ metadata:
   namespace: immich
   labels:
     app.kubernetes.io/name: immich
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
 spec:
   instances: 1
   storage:
@@ -60,23 +62,16 @@ spec:
   postgresql:
     shared_preload_libraries:
       - "vchord.so"
-  env:
-    - name: POSTGRES_PASSWORD
-      valueFrom:
-        secretKeyRef:
-          name: immich-db-secret
-          key: password
   bootstrap:
     initdb:
       database: immich
       owner: immich
-      # TODO: Use managed extensions (pg 18)
+      secret:
+        name: immich-db-app-user
       postInitApplicationSQL:
-        # Commands based on: https://immich.app/docs/administration/postgres-standalone/#without-superuser-permission
         - CREATE EXTENSION IF NOT EXISTS vchord CASCADE;
         - CREATE EXTENSION IF NOT EXISTS earthdistance CASCADE;
         - CREATE EXTENSION IF NOT EXISTS cube CASCADE;
-        - GRANT ALL PRIVILEGES ON DATABASE immich TO immich;
   monitoring:
     enablePodMonitor: false
 #---

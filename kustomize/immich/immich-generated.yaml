@@ -11,6 +11,8 @@ metadata:
     app.kubernetes.io/service: immich-app-machine-learning
     app.kubernetes.io/version: v2.0.0
     helm.sh/chart: immich-0.10.3
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
   namespace: immich
 spec:
   type: ClusterIP
@@ -65,6 +67,8 @@ metadata:
     app.kubernetes.io/service: immich-app-valkey
     app.kubernetes.io/version: v2.0.0
     helm.sh/chart: immich-0.10.3
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
   namespace: immich
 spec:
   type: ClusterIP
@@ -195,6 +199,8 @@ metadata:
     app.kubernetes.io/name: server
     app.kubernetes.io/version: v2.0.0
     helm.sh/chart: immich-0.10.3
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
   namespace: immich
 spec:
   revisionHistoryLimit: 3
