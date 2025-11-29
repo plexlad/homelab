@@ -24,7 +24,6 @@ spec:
       database: wallabag
       owner: wallabag
       dataChecksums: true
-      encoding: "UTF8"
   managed:
     roles:
       - name: wallabag
