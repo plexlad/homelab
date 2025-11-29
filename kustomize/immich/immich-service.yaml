@@ -8,11 +8,10 @@ stringData:
   password: my-dope-ass-password
   username: immich
 ---
-# --- PV FOR LIBRARY (Updated storageClassName to ensure static binding) ---
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: immich-library-pv # Renaming to be explicit (old name was 'immich')
+  name: immich-library-pv
   namespace: immich
   labels:
     app.kubernetes.io/name: immich
@@ -20,7 +19,7 @@ metadata:
 spec:
   volumeMode: Filesystem
   capacity:
-    storage: 500Gi
+    storage: 300Gi
   accessModes:
     - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
@@ -43,7 +42,7 @@ spec:
     - ReadWriteMany
   resources:
     requests:
-      storage: 500Gi
+      storage: 300Gi
   storageClassName: "nfs-library-static" 
 ---
 apiVersion: v1

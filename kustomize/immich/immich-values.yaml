@@ -36,8 +36,9 @@ valkey:
     data:
       enabled: true
       size: 1Gi
-      type: emptyDir
+      type: emptyDir # can be a pvc for consistency
       accessMode: ReadWriteOnce
+      # storageClass: your-class
 
 server:
   enabled: true
