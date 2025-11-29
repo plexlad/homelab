@@ -9,7 +9,7 @@ spec:
   source:
     repoURL: https://github.com/roadhouse/helm-wallabag.git
     targetRevision: main
-    path: .
+    path: "."
     helm:
       releaseName: wallabag
       valueFiles:
