@@ -1,5 +1,0 @@
-apiVersion: v2
-name: wallabag
-description: A Helm chart for Wallabag with SQLite and hostPath PVC
-version: 0.0.3
-appVersion: "2.6.14"

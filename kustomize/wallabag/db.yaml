@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: Secret
+type: kubernetes.io/basic-auth
+metadata:
+  name: cl-wallabag-wallabag
+  namespace: wallabag
+data:
+  username: wallabag
+  password: my-dope-ass-password
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: postgresql-wallabag
+  namespace: wallabag
+spec:
+  instances: 1
+  primaryUpdateStrategy: unsupervised
+  storage:
+    size: 3Gi
+    pvcTemplate:
+      accessModes:
+        - ReadWriteOnce
+      storageClassName: nfs-wallabag
+      volumeMode: Filesystem
+  bootstrap:
+    initdb:
+      database: wallabag
+      owner: wallabag
+      dataChecksums: true
+      encoding: "UTF8"
+  managed:
+    roles:
+      - name: wallabag
+        createdb: true
+        login: true
+        comment: wallabag user
+        superuser: false
+        createrole: false
+        inRoles:
+          - pg_monitor
+          - pg_signal_backend
+        passwordSecret:
+          name: cl-wallabag-wallabag
