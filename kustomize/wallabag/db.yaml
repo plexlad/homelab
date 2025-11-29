@@ -6,7 +6,7 @@ metadata:
   namespace: wallabag
 data:
   username: wallabag
-  password: my-dope-ass-password
+  password: password
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
