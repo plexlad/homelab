@@ -18,11 +18,7 @@ spec:
   primaryUpdateStrategy: unsupervised
   storage:
     size: 3Gi
-    pvcTemplate:
-      accessModes:
-        - ReadWriteOnce
-      storageClassName: nfs-wallabag
-      volumeMode: Filesystem
+    storageClassName: nfs-wallabag
   bootstrap:
     initdb:
       database: wallabag
