@@ -6,7 +6,7 @@ metadata:
 type: Opaque
 data:
   wallabag-database: wallabag
-  env-secret: my-super-insane-not-random-password
+  env-secret: mysuperinsanenotrandompassword
 ---
 apiVersion: apps/v1
 kind: Deployment
