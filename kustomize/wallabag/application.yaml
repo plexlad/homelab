@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: wallabag
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/roadhouse/helm-wallabag.git
+    targetRevision: main
+    path: chart
+    helm:
+      releaseName: wallabag
+      valueFiles:
+        - values.yaml
+
+  destination:
+    namespace: wallabag
+    server: https://kubernetes.default.svc
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+

@@ -1,0 +1,22 @@
+wallabag:
+  persistence:
+    enabled: true
+    existingClaim: wallabag
+    storageClass: "nfs-wallabag"
+    accessMode: ReadWriteMany
+    size: 3Gi
+
+mariadb:
+  enabled: true
+  auth:
+    rootPassword: "changeme-root"
+    password: "changeme"
+    username: "wallabag"
+    database: "wallabag"
+
+  primary:
+    persistence:
+      enabled: true
+      existingClaim: wallabag-db
+      size: 3Gi
+      storageClass: "nfs-wallabag"
