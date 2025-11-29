@@ -8,10 +8,11 @@ stringData:
   password: my-dope-ass-password
   username: immich
 ---
+# --- PV FOR LIBRARY (Updated storageClassName to ensure static binding) ---
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: immich
+  name: immich-library-pv # Renaming to be explicit (old name was 'immich')
   namespace: immich
   labels:
     app.kubernetes.io/name: immich
@@ -23,7 +24,7 @@ spec:
   accessModes:
     - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
-  storageClassName: ""
+  storageClassName: "nfs-library-static" 
   nfs:
     server: 100.71.139.6
     path: /export/data/immich
@@ -43,7 +44,29 @@ spec:
   resources:
     requests:
       storage: 500Gi
-  storageClassName: ""
+  storageClassName: "nfs-library-static" 
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: immich-db-pv
+  labels:
+    app.kubernetes.io/name: immich-db
+    type: nfs-db
+spec:
+  volumeMode: Filesystem
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: "nfs-db-static" 
+  nfs:
+    server: 100.71.139.6
+    path: /export/data/immich-db 
+  mountOptions:
+    - hard
+    - noatime
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
@@ -57,7 +80,8 @@ metadata:
 spec:
   instances: 1
   storage:
-    size: 40Gi
+    size: 1Gi
+    storageClassName: "nfs-db-static" 
   imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16.9-0.4.3
   postgresql:
     shared_preload_libraries:
@@ -74,64 +98,3 @@ spec:
         - CREATE EXTENSION IF NOT EXISTS cube CASCADE;
   monitoring:
     enablePodMonitor: false
-#---
-#apiVersion: v1
-#kind: PersistentVolumeClaim
-#metadata:
-#  name: immich
-#  namespace: immich
-#  labels:
-#    app.kubernetes.io/name: immich
-#spec:
-#  accessModes:
-#    - ReadWriteMany
-#  resources:
-#    requests:
-#      storage: 40Gi
-#  storageClassName: ""
-#  selector:
-#    matchLabels:
-#      app.kubernetes.io/name: immich
-#---
-#apiVersion: v1
-#kind: Service
-#metadata:
-#  name: immich
-#  namespace: immich
-#  labels:
-#    app.kubernetes.io/name: immich
-#    app.kubernetes.io/instance: immich
-#  annotations:
-#    tailscale.com/expose: "true"
-#    tailscale.com/hostname: "immich"
-#    # tailscale.com/tags: "tag:k8s"  # Add Tailscale ACL tags
-#spec:
-#  type: ClusterIP
-#  selector:
-#    app.kubernetes.io/name: immich
-#    app.kubernetes.io/instance: immich
-#  ports:
-#    - port: 80
-#      protocol: TCP
-#      targetPort: 3001
-#---
-#apiVersion: networking.k8s.io/v1
-#kind: NetworkPolicy
-#metadata:
-#  name: immich-tailscale-only
-#  namespace: immich
-#spec:
-#  podSelector:
-#    matchLabels:
-#      app.kubernetes.io/name: immich-server
-#  policyTypes:
-#    - Ingress
-#  ingress:
-#    - from:
-#        - namespaceSelector:
-#            matchLabels:
-#              kubernetes.io/metadata.name: tailscale
-#    - from:
-#        - namespaceSelector:
-#            matchLabels:
-#              kubernetes.io/metadata.name: immich
