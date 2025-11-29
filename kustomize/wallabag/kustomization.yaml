@@ -4,8 +4,9 @@ resources:
   - volumes.yaml
 helmCharts:
   - name: wallabag
-    path: chart
     releaseName: wallabag
     namespace: wallabag
-    valuesFile: wallabag-values.yaml
+    valuesFile: values.yaml
+    repo: ""
+    chartHome: chart
 namespace: wallabag
