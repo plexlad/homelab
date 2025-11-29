@@ -4,8 +4,7 @@ resources:
   - volumes.yaml
 helmCharts:
   - name: wallabag
-    repo: https://github.com/roadhouse/helm-wallabag.git
-    version: main
+    path: chart
     releaseName: wallabag
     namespace: wallabag
     valuesFile: wallabag-values.yaml
