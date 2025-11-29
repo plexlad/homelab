@@ -1,12 +1,12 @@
 apiVersion: v1
 kind: Secret
+type: Opaque
 metadata:
   name: wallabag-secret
   namespace: wallabag
-type: Opaque
-data:
+stringData:
   wallabag-database: wallabag
-  env-secret: mysuperinsanenotrandompassword
+  env-secret: myinsanepissword
 ---
 apiVersion: apps/v1
 kind: Deployment
