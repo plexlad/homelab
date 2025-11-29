@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - wallabag-volumes.yaml
+helmCharts:
+  - name: immich
+    repo: https://huats.github.io/wallabag-helm/
+    version: 0.10.3
+    releaseName: immich
+    namespace: immich
+    valuesFile: wallabag-values.yaml
