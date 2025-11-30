@@ -69,7 +69,9 @@ spec:
             - name: SYMFONY__ENV__LOCALE
               value: de
             - name: SYMFONY__ENV__DOMAIN_NAME
-              value: "<enter your fqdn for Wallabag here>"
+              value: "https://wallabag"
+            - name: SYMFONY__ENV__TRUSTED_HOSTS
+              value: "^wallabag.*$"
             - name: SYMFONY__ENV__SERVER_NAME
               value: "Wallabag"
             - name: PHP_MEMORY_LIMIT
