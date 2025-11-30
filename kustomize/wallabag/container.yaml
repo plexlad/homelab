@@ -105,6 +105,3 @@ spec:
   annotations:
     tailscale.com/expose: "true"
     tailscale.com/hostname: "wallabag"
-  tls:
-    - hosts:
-        - wallabag
