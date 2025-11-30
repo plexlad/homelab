@@ -105,3 +105,22 @@ spec:
   annotations:
     tailscale.com/expose: "true"
     tailscale.com/hostname: "wallabag"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wallabag
+  annotations:
+    tailscale.com/expose: "true"
+    tailscale.com/hostname: "wallabag"
+  labels:
+    app.kubernetes.io/name: wallabag
+spec:
+  type: LoadBalancer
+  loadBalancerClass: tailscale
+  selector:
+    app.kubernetes.io/name: wallabag
+  ports:
+  - port: 80
+    targetPort: 80
+    protocol: TCP
