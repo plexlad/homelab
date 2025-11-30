@@ -4,7 +4,7 @@ type: kubernetes.io/basic-auth
 metadata:
   name: cl-wallabag-wallabag
   namespace: wallabag
-data:
+stringData:
   username: wallabag
   password: password
 ---
