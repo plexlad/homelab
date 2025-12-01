@@ -67,7 +67,7 @@ spec:
                   name: wallabag-secret
                   key: env-secret
             - name: SYMFONY__ENV__LOCALE
-              value: de
+              value: en
             - name: SYMFONY__ENV__DOMAIN_NAME
               value: "http://wallabag"
             #- name: SYMFONY__ENV__TRUSTED_HOSTS
