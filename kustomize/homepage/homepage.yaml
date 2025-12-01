@@ -1,0 +1,273 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: homepage-toast
+  namespace: default
+  labels:
+    app.kubernetes.io/name: homepage
+    app.kubernetes.io/instance: homepage-toast
+data:
+  kubernetes.yaml: |
+    mode: cluster
+  settings.yaml: |
+    title: homedeck
+    description: plexlad and co utils
+    cardBlur: sm
+    background:
+      image: https://64.media.tumblr.com/78cb69bc68c06912322f9728c80e96fd/72c2e27e7caa96e8-18/s1280x1920/cce87c18b3d55e93cf1ed0d65a8f5582cb175af0.jpg
+    statusStyle: "dot"
+  custom.css: ""
+  custom.js: ""
+  bookmarks.yaml: |
+    - links:
+      - github:
+        - icon: github.svg
+          href: https://github.com/
+      - sourcehut:
+        - icon: mdi-circle-outline.svg
+          href: http://sr.ht
+      - bluesky:
+        - icon: bluesky.svg
+          href: https://deer.social
+    - toastdev:
+      - github:
+        - icon: github.svg
+          description: github.com/plexlad
+          href: https://github.com/plexlad
+      - sourcehut:
+        - icon: mdi-circle-outline.svg
+          description: sr.ht/~toastielad
+          href: https://sr.ht/~toastielad
+      - tailscale:
+        - icon: tailscale.svg
+          description: tailscale login
+          href: https://login.tailscale.com
+      - syncthing:
+        - icon: syncthing.svg
+          description: local syncthing
+          href: http://localhost:8384
+  services.yaml: |
+    - server access:
+      - argocd:
+          href: https://argocd
+          description: continuous delivery tool for the cluster
+    - services:
+      - home assistant:
+          href: http://ha
+          description: home assistant for plexlad household
+      - syncthing:
+          href: http://syncthing:8384
+          description: hosted syncthing
+      - immich:
+          href: http://immich
+          description: image sync service
+      - wallabag:
+          href: http://wallabag
+          description: link gatherer
+  widgets.yaml: |
+    - kubernetes:
+        cluster:
+          show: true
+          cpu: true
+          memory: true
+          showLabel: true
+          label: "cluster"
+        nodes:
+          show: true
+          cpu: true
+          memory: true
+          showLabel: true
+    - greeting:
+        text_size: sm
+        text: 仏 小兵衛 お 鬼がいします
+  docker.yaml: ""
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: homepage-toast
+  namespace: default
+  labels:
+    app.kubernetes.io/name: homepage
+    app.kubernetes.io/instance: homepage-toast
+spec:
+  revisionHistoryLimit: 3
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: homepage
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: homepage
+        app.kubernetes.io/instance: homepage-toast
+    spec:
+      serviceAccountName: homepage-toast
+      automountServiceAccountToken: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+      containers:
+        - name: homepage
+          image: "ghcr.io/gethomepage/homepage:latest"
+          imagePullPolicy: Always
+          env:
+            - name: HOMEPAGE_ALLOWED_HOSTS
+              value: "home,bigkahuna,100.71.94.10"
+          ports:
+            - name: http
+              containerPort: 3000
+              protocol: TCP
+          volumeMounts:
+            - mountPath: /app/config/custom.js
+              name: homepage-config
+              subPath: custom.js
+            - mountPath: /app/config/custom.css
+              name: homepage-config
+              subPath: custom.css
+            - mountPath: /app/config/bookmarks.yaml
+              name: homepage-config
+              subPath: bookmarks.yaml
+            - mountPath: /app/config/docker.yaml
+              name: homepage-config
+              subPath: docker.yaml
+            - mountPath: /app/config/kubernetes.yaml
+              name: homepage-config
+              subPath: kubernetes.yaml
+            - mountPath: /app/config/services.yaml
+              name: homepage-config
+              subPath: services.yaml
+            - mountPath: /app/config/settings.yaml
+              name: homepage-config
+              subPath: settings.yaml
+            - mountPath: /app/config/widgets.yaml
+              name: homepage-config
+              subPath: widgets.yaml
+            - mountPath: /app/config/logs
+              name: logs
+      volumes:
+        - name: homepage-config
+          configMap:
+            name: homepage-toast
+        #        - name: tailscale-config
+        #          configMap:
+        #            name: homepage-tailscale-serve
+        - name: logs
+          emptyDir: {}
+        #        - name: tailscale-state
+        #          emptyDir: {}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: homepage-toast
+  namespace: default
+  labels:
+    app.kubernetes.io/name: homepage
+    app.kubernetes.io/instance: homepage-toast
+secrets:
+  - name: homepage-toast
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: homepage-toast
+  labels:
+    app.kubernetes.io/name: homepage
+    app.kubernetes.io/instance: homepage-toast
+rules:
+  # For retrieving the tailscale key
+  # and debug events
+  - apiGroups:
+      - ""
+    resources:
+      - secrets
+    verbs:
+      - get
+      - update
+  - apiGroups:
+      - ""
+    resources:
+      - events
+    verbs:
+      - get
+      - create
+      - patch
+  # Rest is for Homepage RBAC
+  - apiGroups:
+      - ""
+    resources:
+      - namespaces
+      - pods
+      - nodes
+    verbs:
+      - get
+      - list
+  - apiGroups:
+      - extensions
+      - networking.k8s.io
+    resources:
+      - ingresses
+    verbs:
+      - get
+      - list
+  - apiGroups:
+      - traefik.io
+    resources:
+      - ingressroutes
+    verbs:
+      - get
+      - list
+  - apiGroups:
+      - gateway.networking.k8s.io
+    resources:
+      - httproutes
+      - gateways
+    verbs:
+      - get
+      - list
+  - apiGroups:
+      - metrics.k8s.io
+    resources:
+      - nodes
+      - pods
+    verbs:
+      - get
+      - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: homepage-toast
+  labels:
+    app.kubernetes.io/name: homepage
+    app.kubernetes.io/instance: homepage-toast
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: homepage-toast
+subjects:
+  - kind: ServiceAccount
+    name: homepage-toast
+    namespace: default
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: homepage-toast
+  labels:
+    app.kubernetes.io/name: homepage
+    app.kubernetes.io/instance: homepage-toast
+  annotations:
+    tailscale.com/expose: "true"
+    tailscale.com/hostname: "home"
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: homepage
+    app.kubernetes.io/instance: homepage-toast
+  ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 3000

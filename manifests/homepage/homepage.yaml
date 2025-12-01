@@ -61,6 +61,9 @@ data:
       - immich:
           href: http://immich
           description: image sync service
+      - wallabag:
+          href: http://wallabag
+          description: link gatherer
   widgets.yaml: |
     - kubernetes:
         cluster:
