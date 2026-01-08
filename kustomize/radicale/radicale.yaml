@@ -45,16 +45,18 @@ metadata:
 data:
   config: |-
     [server]
-    hosts = 0.0.0.0:80
+    hosts = 0.0.0.0:80, [::]:80
 
     [auth]
-    type = http_x_remote_user
+    type = htpasswd
+    htpasswf_filename = /config/users
+    htpasswf_encryption = bcrypt
 
     [storage]
     filesystem_folder = /data/collections
 
     [web]
-    type = none
+    type = internal
 #---
 #apiVersion: v1
 #kind: Secret
