@@ -96,10 +96,10 @@ spec:
           volumeMounts:
             - name: config
               mountPath: /config/config
-            - name: collections
-              mountPath: /data/collections
               subPath: config
               readOnly: true
+            - name: collections
+              mountPath: /data/collections
           resources:
             requests:
               memory: 256Mi
