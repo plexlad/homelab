@@ -46,7 +46,6 @@ data:
   config: |-
     [server]
     hosts = 0.0.0.0:80
-    dns_lookup = False
 
     [auth]
     type = http_x_remote_user
