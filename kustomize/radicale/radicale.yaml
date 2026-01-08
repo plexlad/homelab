@@ -49,8 +49,8 @@ data:
 
     [auth]
     type = htpasswd
-    htpasswf_filename = /config/users
-    htpasswf_encryption = bcrypt
+    htpasswd_filename = /config/users
+    htpasswd_encryption = bcrypt
 
     [storage]
     filesystem_folder = /data/collections
