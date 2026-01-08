@@ -38,7 +38,7 @@ spec:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: config
+  name: radicale-config
   namespace: radicale
   labels:
     app: radicale
