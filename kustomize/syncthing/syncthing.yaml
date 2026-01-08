@@ -93,8 +93,8 @@ spec:
     spec:
       containers:
         - name: syncthing
-          image: syncthing/syncthing:latest
-          imagePullPolicy: Always
+          image: linuxserver/syncthing:2.0.13
+          imagePullPolicy: IfNotPresent
           env:
             - name: PUID
               value: "1000"
