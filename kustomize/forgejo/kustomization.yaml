@@ -5,4 +5,5 @@ resources:
   - deploy.yaml
   - namespace.yaml
   - postgres.yaml
+  - secrets.yaml
   - volumes.yaml
