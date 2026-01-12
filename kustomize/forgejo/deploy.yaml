@@ -116,29 +116,3 @@ spec:
       - name: localtime
         hostPath:
           path: /etc/localtime
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: forgejo-svc
-  namespace: forgejo
-  annotations:
-    tailscale.com/expose: "true"
-    tailscale.com/hostname: "forgejo"
-  labels:
-    app.kubernetes.io/name: forgejo
-    component: web
-spec:
-  selector:
-    app.kubernetes.io/name: forgejo
-    component: web
-  ports:
-  - name: http
-    port: 3000
-    targetPort: 3000
-    protocol: TCP
-  - name: ssh
-    port: 22
-    targetPort: 2222
-    protocol: TCP
-  type: ClusterIP
