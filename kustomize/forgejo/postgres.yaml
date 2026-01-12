@@ -20,8 +20,6 @@ spec:
         app.kubernetes.io/name: forgejo
         component: postgres
     spec:
-      nodeSelector:
-        app.kubernetes.io/name: forgejo
       securityContext:
         runAsNonRoot: true
         runAsUser: 1001
