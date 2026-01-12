@@ -7,3 +7,4 @@ resources:
   - postgres.yaml
   - secrets.yaml
   - volumes.yaml
+  - service.yaml
