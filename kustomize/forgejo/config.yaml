@@ -14,8 +14,8 @@ data:
   FORGEJO__database__PORT: "5432"
   FORGEJO__database__NAME: "forgejo"
   FORGEJO__database__SSL_MODE: "disable"
-  FORGEJO__server__ROOT_URL: "https://forgejo.binning.dev/"
-  FORGEJO__server__DOMAIN: "forgejo.binning.dev"
+  FORGEJO__server__ROOT_URL: "http://forgejo"
+  FORGEJO__server__DOMAIN: "forgejo"
   # These are needed to properly wire the internal SSH server for Forgejo.
   # However, the init container used in the deployment is still needed.
   FORGEJO__server__START_SSH_SERVER: "true"
