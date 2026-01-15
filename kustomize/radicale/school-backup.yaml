@@ -18,9 +18,9 @@ spec:
                   name: canvas-ics-url
                   key: ics_url
             - name: LOCAL_URL
-              value: "http://radicale"
+              value: "http://radicale/plexlad/school/"
             - name: LOCAL_CALENDAR_NAME
-              value: "school"            
+              value: "school"
             - name: LOCAL_USERNAME
               valueFrom:
                 secretKeyRef:
@@ -32,7 +32,7 @@ spec:
                   name: radicale-login
                   key: password
             - name: LOCAL_AUTH
-              value: "digest"
+              value: "basic"
             - name: SYNC_EVERY
               value: "24 hours"
             - name: SYNC_ALL
