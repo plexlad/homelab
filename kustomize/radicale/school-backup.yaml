@@ -2,7 +2,6 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: ics-caldav-sync
-  namespace: default # Or your desired namespace
 spec:
   schedule: "0 0 * * *" # Run daily at midnight
   jobTemplate:
@@ -23,9 +22,15 @@ spec:
             - name: LOCAL_CALENDAR_NAME
               value: "school"            
             - name: LOCAL_USERNAME
-              value: "plexlad"
+              valueFrom:
+                secretKeyRef:
+                  name: radicale-login
+                  key: username
             - name: LOCAL_PASSWORD
-              value: "password"
+              valueFrom:
+                secretKeyRef:
+                  name: radicale-login
+                  key: password
             - name: LOCAL_AUTH
               value: "digest"
             - name: SYNC_EVERY
