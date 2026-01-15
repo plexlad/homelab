@@ -8,6 +8,7 @@ spec:
     spec:
       template:
         spec:
+          activeDeadlineSeconds: 300 # run it for like 5 minutes
           containers:
           - name: ics-caldav-sync
             image: przemub/ics_caldav_sync:v1.1
