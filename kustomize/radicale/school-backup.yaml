@@ -1,0 +1,38 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ics-caldav-sync
+  namespace: default # Or your desired namespace
+spec:
+  schedule: "0 0 * * *" # Run daily at midnight
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: ics-caldav-sync
+            image: przemub/ics_caldav_sync:v1.1
+            env:
+            - name: REMOTE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: canvas-ics-url
+                  key: ics_url
+            - name: LOCAL_URL
+                  value: "http://radicale"
+            - name: LOCAL_CALENDAR_NAME
+              value: "school"            
+            - name: LOCAL_USERNAME
+              value: "plexlad"
+            - name: LOCAL_PASSWORD
+              value: "password"
+            - name: LOCAL_AUTH
+              value: "digest"
+            - name: SYNC_EVERY
+              value: "24 hours"
+            - name: SYNC_ALL
+              value: "true" #Only sync events in the future
+            - name: KEEP_LOCAL
+              value: "false"
+          restartPolicy: OnFailure
+      backoffLimit: 3
