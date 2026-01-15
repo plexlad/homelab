@@ -1,44 +1,50 @@
-apiVersion: batch/v1
-kind: CronJob
+apiVersion: apps/v1
+kind: Deployment
 metadata:
   name: ics-caldav-sync
+  labels: 
+    app.kubernetes.io/name: radicale
 spec:
-  schedule: "0 0 * * *" # Run daily at midnight
-  jobTemplate:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: radicale
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: radicale
     spec:
-      template:
-        spec:
-          activeDeadlineSeconds: 300 # run it for like 5 minutes
-          containers:
-          - name: ics-caldav-sync
-            image: przemub/ics_caldav_sync:v1.1
-            env:
-            - name: REMOTE_URL
-              valueFrom:
-                secretKeyRef:
-                  name: canvas-ics-url
-                  key: ics_url
-            - name: LOCAL_URL
-              value: "http://radicale/plexlad/school/"
-            - name: LOCAL_CALENDAR_NAME
-              value: "school"
-            - name: LOCAL_USERNAME
-              valueFrom:
-                secretKeyRef:
-                  name: radicale-login
-                  key: username
-            - name: LOCAL_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: radicale-login
-                  key: password
-            - name: LOCAL_AUTH
-              value: "basic"
-            - name: SYNC_EVERY
-              value: "24 hours"
-            - name: SYNC_ALL
-              value: "true" #Only sync events in the future
-            - name: KEEP_LOCAL
-              value: "false"
-          restartPolicy: OnFailure
-      backoffLimit: 3
+      containers:
+      - name: ics-caldav-sync
+        image: przemub/ics_caldav_sync:v1.1
+        env:
+        - name: REMOTE_URL
+          valueFrom:
+            secretKeyRef:
+              name: canvas-ics-url
+              key: ics_url
+        - name: LOCAL_URL
+          value: "http://radicale/plexlad/school/"
+        - name: LOCAL_CALENDAR_NAME
+          value: "school"
+        - name: LOCAL_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: radicale-login
+              key: username
+        - name: LOCAL_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: radicale-login
+              key: password
+        - name: LOCAL_AUTH
+          value: "basic"
+        - name: SYNC_EVERY
+          value: "24 hours"
+        - name: SYNC_ALL
+          value: "true" #Only sync events in the future
+        - name: KEEP_LOCAL
+          value: "false"
+      restartPolicy: OnFailure

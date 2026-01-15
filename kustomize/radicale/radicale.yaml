@@ -73,7 +73,6 @@ metadata:
   name: radicale
   labels: 
     app.kubernetes.io/name: radicale
-  namespace: radicale
 spec:
   replicas: 1
   strategy:
