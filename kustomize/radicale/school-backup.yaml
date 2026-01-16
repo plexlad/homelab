@@ -47,4 +47,4 @@ spec:
           value: "true" #Only sync events in the future
         - name: KEEP_LOCAL
           value: "false"
-      restartPolicy: OnFailure
+      restartPolicy: Always
