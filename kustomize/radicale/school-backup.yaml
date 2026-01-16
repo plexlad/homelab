@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: ics-caldav-sync
   labels: 
-    app.kubernetes.io/name: radicale
+    app.kubernetes.io/name: ics-caldav-sync
 spec:
   replicas: 1
   strategy:
