@@ -10,11 +10,11 @@ spec:
     type: Recreate
   selector:
     matchLabels:
-      app.kubernetes.io/name: radicale
+      app.kubernetes.io/name: ics-caldav-sync
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: radicale
+        app.kubernetes.io/name: ics-caldav-sync
     spec:
       containers:
       - name: ics-caldav-sync
@@ -26,7 +26,7 @@ spec:
               name: canvas-ics-url
               key: ics_url
         - name: LOCAL_URL
-          value: "http://radicale/plexlad/school/"
+          value: "http://radicale.radicale.svc.cluster.local/plexlad/school/"
         - name: LOCAL_CALENDAR_NAME
           value: "school"
         - name: LOCAL_USERNAME
@@ -42,7 +42,7 @@ spec:
         - name: LOCAL_AUTH
           value: "basic"
         - name: SYNC_EVERY
-          value: "24 hours"
+          value: "12 hours"
         - name: SYNC_ALL
           value: "true" #Only sync events in the future
         - name: KEEP_LOCAL
