@@ -138,6 +138,6 @@ spec:
     app.kubernetes.io/name: radicale
   ports:
   - port: 80
-    targetPort: 5232
+    targetPort: 80
     name: dav
     protocol: TCP
