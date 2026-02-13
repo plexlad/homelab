@@ -14,6 +14,6 @@ helmCharts:
     version: 0.7.0
     releaseName: forgejo-runner
     namespace: forgejo
-    values-file: runner-values.yaml
+    valuesFile: runner-values.yaml
 commonLabels:
   app.kubernetes.io/part-of: forgejo
