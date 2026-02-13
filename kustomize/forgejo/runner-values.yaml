@@ -24,11 +24,11 @@ runner:
 
     # -- Secret with Environment variables CONFIG_NAME, CONFIG_INSTANCE and CONFIG_TOKEN that should be used on initial runner configuration.
     # If set instance, name, and token are ignored.
-    existingInitSecret: ""
+    existingInitSecret: "forgejo-runner-init"
 
     instance: http://forgejo
     name: canti-runner
-    token: "k5LQgrqnwLH0rTgbd93CJgLxnFK4PUttz4Py3L41"
+    token: ""
     # based on https://code.forgejo.org/forgejo/runner/commit/1139bb7d12ff7889694b24731707e153678ab960
     file:
       log:
