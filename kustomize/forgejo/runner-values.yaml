@@ -20,7 +20,7 @@ runner:
     # -- create a secret by run: forgejo-runner register --no-interactive --token {TOKEN} --name runner --instance https://next.forgejo.org
     create: true
     # -- use existingSecret instatt
-    existingSecret: ""
+    existingSecret: "forgejo-runner-config"
 
     # -- Secret with Environment variables CONFIG_NAME, CONFIG_INSTANCE and CONFIG_TOKEN that should be used on initial runner configuration.
     # If set instance, name, and token are ignored.
