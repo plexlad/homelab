@@ -8,3 +8,12 @@ resources:
   - secrets.yaml
   - volumes.yaml
   - service.yaml
+helmCharts:
+  - name: forgejo-runner
+    repo: oci://codeberg.org/wrenix/helm-charts
+    version: 0.7.0
+    releaseName: forgejo-runner
+    namespace: forgejo
+    values-file: runner-values.yaml
+commonLabels:
+  app.kubernetes.io/part-of: forgejo
