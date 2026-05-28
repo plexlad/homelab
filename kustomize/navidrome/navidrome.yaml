@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+ name: navidrome
+spec:
+ replicas: 1
+ selector:
+   matchLabels:
+     app.kubernetes.io/name: navidrome
+ template:
+   metadata:
+     labels:
+       app.kubernetes.io/name: navidrome
+   spec:
+     containers:
+       - name: navidrome
+         image: deluan/navidrome:latest
+         imagePullPolicy: Always
+         resources:
+           limits:
+             cpu: ".5"
+             memory: "2Gi"
+           requests:
+             cpu: "0.1"
+             memory: "10M"
+         ports:
+           - containerPort: 4533
+         volumeMounts:
+           - name: navidrome-data-volume
+             mountPath: /data
+           - name: navidrome-music-volume
+             mountPath: /music
+         env:
+           - name: ND_SCANSCHEDULE
+             value: 1h
+           - name: ND_LOGLEVEL
+             value: info
+           - name: ND_SESSIONTIMEOUT
+             value: 24h
+           - name: ND_BASEURL
+             value: "http://navidrome"
+         livenessProbe:
+            httpGet:
+              path: /navidrome/app
+              port: 4533
+            initialDelaySeconds: 30
+            periodSeconds: 3
+            timeoutSeconds: 90
+     volumes:
+        - name: navidrome-data-volume
+          persistentVolumeClaim:
+            claimName: navidrome-data-pvc
+        - name: navidrome-music-volume
+          persistentVolumeClaim:
+            claimName: navidrome-music-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: navidrome
+  annotations:
+    tailscale.com/expose: "true"
+    tailscale.com/hostname: "navidrome"
+  labels:
+    app.kubernetes.io/name: navidrome
+spec:
+  type: LoadBalancer
+  loadBalancerClass: tailscale
+  selector:
+    app.kubernetes.io/name: navidrome
+  ports:
+  - port: 80
+    targetPort: 4533
+    name: ui
+    protocol: TCP
