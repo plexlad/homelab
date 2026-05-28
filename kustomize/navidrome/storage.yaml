@@ -6,6 +6,7 @@ metadata:
     app.kubernetes.io/name: navidrome
     volume: navidrome-data
 spec:
+  storageClassName: ""
   volumeMode: Filesystem
   capacity:
     storage: 10Gi
@@ -23,6 +24,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: navidrome-data-pvc
 spec:
+  storageClassName: ""
   accessModes:
     - ReadWriteOnce
   resources:
@@ -40,6 +42,7 @@ metadata:
     app.kubernetes.io/name: navidrome
     volume: navidrome-music
 spec:
+  storageClassName: ""
   volumeMode: Filesystem
   capacity:
     storage: 100Gi
@@ -57,6 +60,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: navidrome-music-pvc
 spec:
+  storageClassName: ""
   accessModes:
     - ReadWriteMany
   resources:
