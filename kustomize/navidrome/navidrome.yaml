@@ -64,8 +64,7 @@ metadata:
   labels:
     app.kubernetes.io/name: navidrome
 spec:
-  type: LoadBalancer
-  loadBalancerClass: tailscale
+  type: ClusterIP
   selector:
     app.kubernetes.io/name: navidrome
   ports:
