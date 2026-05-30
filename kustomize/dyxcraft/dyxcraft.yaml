@@ -65,7 +65,7 @@ spec:
                 UnAEo77V
                 SaCpeal4
                 Yd4wb5wZ
-                vvuO3ImH
+                vvuO3ImH:IPQlZkz1
                 yHN0njMr
                 6gT7LZnE
                 R2OftAxM
@@ -157,6 +157,7 @@ spec:
                 582697
                 1164205
                 1273535
+                1494818
             - name: VANILLA_TWEAKS_SHARECODE
               value: ibWjTp,20svir
           ports:
