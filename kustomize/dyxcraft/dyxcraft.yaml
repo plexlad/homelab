@@ -54,7 +54,7 @@ spec:
                   name: minecraft-secrets
                   key: CF_API_KEY
             - name: MODS
-              value: "https://cdn.modrinth.com/data/46KJle7n/versions/NvvXful4/L_Enders_Cataclysm-forge-3.16-1.20.1.jar"
+              value: "https://cdn.modrinth.com/data/46KJle7n/versions/NvvXful4/L_Enders_Cataclysm-3.16.jar"
             - name: MODRINTH_PROJECTS
               value: |
                 lhGA9TYQ
