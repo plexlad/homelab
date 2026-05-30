@@ -121,13 +121,15 @@ spec:
                 FNi5IMiX
                 8Lmicsd8
                 b7NV2plI
-                HJetCzWo
                 Eh11TaTm
                 4TTDxtOx
                 1DWmBJVA
                 HWHl8Evb
                 YP9DjOvN
                 rTvWs5Jz
+                fNM5n4ac
+                XqLf23UD
+                Zqs0ksZg
             - name: MODRINTH_DOWNLOAD_DEPENDENCIES
               value: required
             - name: MODRINTH_ALLOWED_VERSION_TYPE
@@ -154,6 +156,8 @@ spec:
                 1438341
                 582697
                 1164205
+                1273535
+                912099
             - name: VANILLA_TWEAKS_SHARECODE
               value: ibWjTp,20svir
           ports:
