@@ -55,7 +55,7 @@ spec:
                   key: CF_API_KEY
             - name: MODS
               value: >-
-                https://cdn.modrinth.com/data/46KJle7n/versions/NvvXful4/L_Enders_Cataclysm-forge-3.16-1.20.1.jar,
+                https://cdn.modrinth.com/data/46KJle7n/versions/NvvXful4/L_Enders_Cataclysm-forge-3.16-1.20.1.jar
                 https://cdn.modrinth.com/data/3FEg0A8D/versions/YwXcWJqb/cataclysm_spellbooks-1.2.2-1.20.1-all.jar
             - name: MODRINTH_PROJECTS
               value: |
