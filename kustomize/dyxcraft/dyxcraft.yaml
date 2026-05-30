@@ -29,6 +29,82 @@ spec:
                 secretKeyRef:
                   name: minecraft-secrets
                   key: CF_API_KEY
+            - name: MODS
+              value: "https://cdn.modrinth.com/data/46KJle7n/versions/NvvXful4/L_Enders_Cataclysm-forge-3.16-1.20.1.jar"
+            - name: MODRINTH_DOWNLOAD_DEPENDENCIES
+              value: required
+            - name: MODRINTH_ALLOWED_VERSION_TYPE
+              value: "beta"
+            - name: MODRINTH_EXCLUDE_FILES
+              value: |
+                modmenu
+                surveyor
+                jei
+                l_enders_cataclysm
+            - name: CURSEFORGE_FILES
+              value: |
+                896746
+                313970
+                898963
+                248787
+                301700
+                1324872
+                306770
+                283644
+                658587
+                1369375
+                1438341
+                582697
+                1164205
+            - name: VANILLA_TWEAKS_SHARECODE
+              value: ibWjTp,20svir
+            - name: DIFFICULTY
+              value: "3"
+            - name: EULA
+              value: "TRUE"
+            - name: MAX_PLAYERS
+              value: "10"
+            - name: MEMORY
+              value: 8G
+            - name: INIT_MEMORY
+              value: 4G
+            - name: MOTD
+              valueFrom:
+                configMapKeyRef:
+                  name: minecraft-config
+                  key: MOTD
+            - name: OPS
+              valueFrom:
+                configMapKeyRef:
+                  name: minecraft-config
+                  key: OPS
+            - name: SIMULATION_DISTANCE
+              value: "16"
+            - name: TZ
+              value: America/Denver
+          ports:
+            - name: minecraft
+              containerPort: 25565
+              protocol: TCP
+            - name: voice-chat
+              containerPort: 24454
+              protocol: UDP
+          volumeMounts:
+            - name: dyxcraft
+              mountPath: "/data"
+          resources:
+            limits:
+              memory: "8Gi"
+              cpu: "3"
+            requests:
+              memory: "4Gi"
+              cpu: "1"
+          tty: true
+      volumes:
+        - name: dyxcraft
+          persistentVolumeClaim:
+            claimName: dyxcraft
+      restartPolicy: Always
             - name: MODRINTH_PROJECTS
               value: |
                 lhGA9TYQ
@@ -101,13 +177,88 @@ spec:
                 Eh11TaTm
                 4TTDxtOx
                 1DWmBJVA
-                46KJle7n:NvvXful4
                 HWHl8Evb
                 YP9DjOvN
                 rTvWs5Jz
             - name: MODRINTH_DOWNLOAD_DEPENDENCIES
               value: required
             - name: MODRINTH_ALLOWED_VERSION_TYPE
+ - name: MODS
+              value: "https://cdn.modrinth.com/data/46KJle7n/versions/NvvXful4/L_Enders_Cataclysm-forge-3.16-1.20.1.jar"
+            - name: MODRINTH_DOWNLOAD_DEPENDENCIES
+              value: required
+            - name: MODRINTH_ALLOWED_VERSION_TYPE
+              value: "beta"
+            - name: MODRINTH_EXCLUDE_FILES
+              value: |
+                modmenu
+                surveyor
+                jei
+                l_enders_cataclysm
+            - name: CURSEFORGE_FILES
+              value: |
+                896746
+                313970
+                898963
+                248787
+                301700
+                1324872
+                306770
+                283644
+                658587
+                1369375
+                1438341
+                582697
+                1164205
+            - name: VANILLA_TWEAKS_SHARECODE
+              value: ibWjTp,20svir
+            - name: DIFFICULTY
+              value: "3"
+            - name: EULA
+              value: "TRUE"
+            - name: MAX_PLAYERS
+              value: "10"
+            - name: MEMORY
+              value: 8G
+            - name: INIT_MEMORY
+              value: 4G
+            - name: MOTD
+              valueFrom:
+                configMapKeyRef:
+                  name: minecraft-config
+                  key: MOTD
+            - name: OPS
+              valueFrom:
+                configMapKeyRef:
+                  name: minecraft-config
+                  key: OPS
+            - name: SIMULATION_DISTANCE
+              value: "16"
+            - name: TZ
+              value: America/Denver
+          ports:
+            - name: minecraft
+              containerPort: 25565
+              protocol: TCP
+            - name: voice-chat
+              containerPort: 24454
+              protocol: UDP
+          volumeMounts:
+            - name: dyxcraft
+              mountPath: "/data"
+          resources:
+            limits:
+              memory: "8Gi"
+              cpu: "3"
+            requests:
+              memory: "4Gi"
+              cpu: "1"
+          tty: true
+      volumes:
+        - name: dyxcraft
+          persistentVolumeClaim:
+            claimName: dyxcraft
+      restartPolicy: Always
               value: "beta"
             - name: MODRINTH_EXCLUDE_FILES
               value: |
