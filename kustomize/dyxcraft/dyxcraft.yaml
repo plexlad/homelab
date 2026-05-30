@@ -111,6 +111,9 @@ spec:
                 rTvWs5Jz
             - name: MODRINTH_DOWNLOAD_DEPENDENCIES
               value: required
+            - name: MODRINTH_EXCLUDE_FILES
+              value: |
+                modmenu
             - name: CURSEFORGE_FILES
               value: |
                 896746
