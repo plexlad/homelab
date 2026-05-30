@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: dyxcraft
+  namespace: default
+  labels:
+    app.kubernetes.io/name: dyxcraft
+  annotations:
+    tailscale.com/expose: "true"
+    tailscale.com/hostname: dyxcraft
+spec:
+  selector:
+    app.kubernetes.io/name: dyxcraft
+  type: ClusterIP
+  ports:
+    - name: minecraft
+      protocol: TCP
+      port: 25565
+      targetPort: minecraft
+    - name: voice-chat
+      protocol: UDP
+      port: 24454
+      targetPort: voice-chat

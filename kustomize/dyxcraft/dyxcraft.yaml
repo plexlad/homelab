@@ -1,0 +1,179 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dyxcraft
+  labels:
+    app.kubernetes.io/name: dyxcraft
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: dyxcraft
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: dyxcraft
+    spec:
+      containers:
+        - name: dyxcraft
+          image: itzg/minecraft-server:latest
+          env:
+            - name: TYPE
+              value: FORGE
+            - name: VERSION
+              value: "1.20.1"
+            - name: SPAWN_PROTECTION
+              value: "0"
+            - name: CF_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: minecraft-secrets
+                  key: CF_API_KEY
+            - name: MODRINTH_PROJECTS
+              value: |
+                lhGA9TYQ
+                HY0PMpa3
+                7zlUOZvb
+                tNmWwdI2
+                pfjLUfGv
+                OSDpLd82
+                3FEg0A8D
+                mjGOuygR
+                UnAEo77V
+                SaCpeal4
+                Yd4wb5wZ
+                vvuO3ImH
+                yHN0njMr
+                6gT7LZnE
+                R2OftAxM
+                iYGRt6QB
+                Aqlf1Shp
+                8BmcQJ2H
+                ydeBjqQo
+                pJmCFF0p
+                9nfaJPtX
+                s4OWxYQQ
+                nvQzSEkH
+                9Pk89J3g
+                u6dRKJwZ
+                a48R8AGk
+                x6r7yhfi
+                FoVacERa
+                bN3xUWdo
+                EltpO5cN
+                Yskd8AQh
+                jgzwYsAN
+                4hwXMFif
+                qMxbM4BQ
+                twkfQtEc
+                O53VhQoZ
+                RH2KUdKJ
+                opsrwaeY
+                6VTyLLiG
+                OCJRPujW
+                G1hIVOrD
+                M1953qlQ
+                u58R1TMW
+                TyCTlI4b
+                nmoqTijg
+                u7Rbf90L
+                hMlaZH8f
+                fFEIiSDQ
+                4KjqhPc9
+                gKNwt7xu
+                wDvpvvcU
+                c4EkDJ39
+                TVhC6ZPD
+                dG9hR9Ly
+                PmIir1iT
+                OhduvhIc
+                Ua7DFN59
+                XNlO7sBv
+                o1C1Dkj5
+                2BwBOmBQ
+                z9Ve58Ih
+                HjmxVlSr
+                Z2mXHnxP
+                3dT9sgt4
+                kidLKymU
+                t5FRdP87
+                Ht4BfYp6
+                ZYgyPyfq
+                1eAoo2KR
+                FNi5IMiX
+                8Lmicsd8
+                b7NV2plI
+                HJetCzWo
+                Eh11TaTm
+                4TTDxtOx
+                1DWmBJVA
+                46KJle7n
+                HWHl8Evb
+                YP9DjOvN
+                rTvWs5Jz
+            - name: MODRINTH_DOWNLOAD_DEPENDENCIES
+              value: required
+            - name: CURSEFORGE_FILES
+              value: |
+                896746
+                313970
+                898963
+                248787
+                301700
+                1324872
+                306770
+                283644
+                658587
+                1369375
+                1438341
+                582697
+                1164205
+            - name: VANILLA_TWEAKS_SHARECODE
+              value: ibWjTp,20svir
+            - name: DIFFICULTY
+              value: "3"
+            - name: EULA
+              value: "TRUE"
+            - name: MAX_PLAYERS
+              value: "10"
+            - name: MEMORY
+              value: 8G
+            - name: INIT_MEMORY
+              value: 4G
+            - name: MOTD
+              valueFrom:
+                configMapKeyRef:
+                  name: minecraft-config
+                  key: MOTD
+            - name: OPS
+              valueFrom:
+                configMapKeyRef:
+                  name: minecraft-config
+                  key: OPS
+            - name: SIMULATION_DISTANCE
+              value: "16"
+            - name: TZ
+              value: America/Denver
+          ports:
+            - name: minecraft
+              containerPort: 25565
+              protocol: TCP
+            - name: voice-chat
+              containerPort: 24454
+              protocol: UDP
+          volumeMounts:
+            - name: dyxcraft
+              mountPath: "/data"
+          resources:
+            limits:
+              memory: "8Gi"
+              cpu: "3"
+            requests:
+              memory: "4Gi"
+              cpu: "1"
+          tty: true
+      volumes:
+        - name: dyxcraft
+          persistentVolumeClaim:
+            claimName: dyxcraft
+      restartPolicy: Always
