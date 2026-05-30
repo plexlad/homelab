@@ -52,7 +52,7 @@ spec:
                 9nfaJPtX
                 s4OWxYQQ
                 9Pk89J3g
-                u6dRKJwZ:MdKE2PdF
+                u6dRKJwZ
                 a48R8AGk
                 x6r7yhfi
                 FoVacERa
@@ -107,6 +107,8 @@ spec:
                 rTvWs5Jz
             - name: MODRINTH_DOWNLOAD_DEPENDENCIES
               value: required
+            - name: MODRINTH_ALLOWED_VERSION_TYPE
+              value: "beta"
             - name: MODRINTH_EXCLUDE_FILES
               value: |
                 modmenu
