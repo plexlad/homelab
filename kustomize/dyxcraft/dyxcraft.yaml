@@ -34,7 +34,6 @@ spec:
                 lhGA9TYQ
                 HY0PMpa3
                 7zlUOZvb
-                tNmWwdI2
                 pfjLUfGv
                 OSDpLd82
                 3FEg0A8D
@@ -52,9 +51,8 @@ spec:
                 pJmCFF0p
                 9nfaJPtX
                 s4OWxYQQ
-                nvQzSEkH
                 9Pk89J3g
-                u6dRKJwZ
+                u6dRKJwZ:MdKE2PdF
                 a48R8AGk
                 x6r7yhfi
                 FoVacERa
@@ -77,7 +75,6 @@ spec:
                 u7Rbf90L
                 hMlaZH8f
                 fFEIiSDQ
-                4KjqhPc9
                 gKNwt7xu
                 wDvpvvcU
                 c4EkDJ39
@@ -97,7 +94,6 @@ spec:
                 t5FRdP87
                 Ht4BfYp6
                 ZYgyPyfq
-                1eAoo2KR
                 FNi5IMiX
                 8Lmicsd8
                 b7NV2plI
@@ -114,6 +110,7 @@ spec:
             - name: MODRINTH_EXCLUDE_FILES
               value: |
                 modmenu
+                jei
             - name: CURSEFORGE_FILES
               value: |
                 896746
