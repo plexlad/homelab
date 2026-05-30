@@ -38,6 +38,8 @@ spec:
               value: 4G
             - name: TZ
               value: America/Denver
+            - name: ONLINE_MODE
+              value: "FALSE"
             - name: MOTD
               valueFrom:
                 configMapKeyRef:
