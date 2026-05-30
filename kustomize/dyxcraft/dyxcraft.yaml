@@ -53,12 +53,9 @@ spec:
                 secretKeyRef:
                   name: minecraft-secrets
                   key: CF_API_KEY
-            - name: MODS
-              value: |
-                https://cdn.modrinth.com/data/46KJle7n/versions/NvvXful4/L_Enders_Cataclysm-3.16.jar
-                https://cdn.modrinth.com/data/3FEg0A8D/versions/e7VE8bSy/cataclysm_spellbooks-1.2.9-1.20.1-all.jar
             - name: MODRINTH_PROJECTS
               value: |
+                46KJle7n
                 lhGA9TYQ
                 HY0PMpa3
                 7zlUOZvb
