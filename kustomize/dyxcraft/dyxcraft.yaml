@@ -57,7 +57,6 @@ spec:
                   key: CF_API_KEY
             - name: MODRINTH_PROJECTS
               value: |
-                46KJle7n
                 lhGA9TYQ
                 HY0PMpa3
                 7zlUOZvb
@@ -79,7 +78,6 @@ spec:
                 s4OWxYQQ
                 9Pk89J3g
                 u6dRKJwZ
-                a48R8AGk
                 x6r7yhfi
                 FoVacERa
                 bN3xUWdo
@@ -105,10 +103,9 @@ spec:
                 wDvpvvcU
                 c4EkDJ39
                 TVhC6ZPD
-                dG9hR9Ly
-                PmIir1iT
-                OhduvhIc
                 Ua7DFN59
+                vdjF5PL5
+                4rng0P87
                 XNlO7sBv
                 o1C1Dkj5
                 2BwBOmBQ
@@ -123,7 +120,6 @@ spec:
                 FNi5IMiX
                 8Lmicsd8
                 b7NV2plI
-                Eh11TaTm
                 4TTDxtOx
                 1DWmBJVA
                 HWHl8Evb
@@ -141,13 +137,10 @@ spec:
                 modmenu
                 surveyor
                 jei
-                L_Enders_Cataclysm
                 cataclysm_spellbooks
             - name: CURSEFORGE_FILES
               value: |
                 896746
-                313970
-                898963
                 248787
                 301700
                 1324872
