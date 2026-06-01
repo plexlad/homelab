@@ -57,7 +57,7 @@ spec:
                   key: CF_API_KEY
             - name: MODRINTH_PROJECTS
               value: |
-                U9GJqWrI
+                VsM5EDoI
                 XaDC71GB
                 uOVMgoil
                 HH4FjUqN
