@@ -149,6 +149,7 @@ spec:
                 Zqs0ksZg
                 JtSnhtNJ
                 jZi8ogTA
+                g6sbyCTu
             - name: MODRINTH_DOWNLOAD_DEPENDENCIES
               value: required
             - name: MODRINTH_ALLOWED_VERSION_TYPE
