@@ -30,6 +30,8 @@ spec:
               value: "3"
             - name: MAX_PLAYERS
               value: "10"
+            - name: VIEW_DISTANCE
+              value: "16"
             - name: SIMULATION_DISTANCE
               value: "8"
             - name: MEMORY
