@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: dyxcraft
-          image: itzg/minecraft-server:latest
+          image: itzg/minecraft-server:java21
           env:
             - name: TYPE
               value: FORGE
@@ -33,11 +33,22 @@ spec:
             - name: VIEW_DISTANCE
               value: "16"
             - name: SIMULATION_DISTANCE
-              value: "8"
+              value: "6"
             - name: MEMORY
               value: 8G
             - name: INIT_MEMORY
               value: 6G
+            - name: JVM_XX_OPTS  # tuned G1GC flags for modded Minecraft
+              value: >-
+                -XX:+UseG1GC
+                -XX:MaxGCPauseMillis=200
+                -XX:+ParallelRefProcEnabled
+                -XX:InitiatingHeapOccupancyPercent=15
+                -XX:G1HeapRegionSize=8M
+                -XX:+UnlockExperimentalVMOptions
+                -XX:G1NewSizePercent=20
+                -XX:G1MaxNewSizePercent=40
+                -XX:G1ReservePercent=20
             - name: TZ
               value: America/Denver
             - name: ONLINE_MODE
@@ -177,7 +188,7 @@ spec:
               cpu: "3"
             requests:
               memory: "6Gi"
-              cpu: "1"
+              cpu: "2"
           tty: true
       volumes:
         - name: dyxcraft
