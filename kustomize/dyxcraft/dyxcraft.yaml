@@ -70,6 +70,7 @@ spec:
                   key: CF_API_KEY
             - name: MODRINTH_PROJECTS
               value: |
+                fALzjamp
                 l6YH9Als
                 VsM5EDoI
                 XaDC71GB
@@ -146,6 +147,8 @@ spec:
                 fNM5n4ac
                 XqLf23UD
                 Zqs0ksZg
+                JtSnhtNJ
+                jZi8ogTA
             - name: MODRINTH_DOWNLOAD_DEPENDENCIES
               value: required
             - name: MODRINTH_ALLOWED_VERSION_TYPE
@@ -170,6 +173,7 @@ spec:
                 1164205
                 1273535
                 1494818
+                551453
             - name: VANILLA_TWEAKS_SHARECODE
               value: ibWjTp,20svir
           ports:
