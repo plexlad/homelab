@@ -163,6 +163,7 @@ spec:
                 surveyor
                 jei
                 cataclysm_spellbooks
+                forge-config-api-port
             - name: CURSEFORGE_FILES
               value: |
                 896746
