@@ -154,7 +154,7 @@ spec:
                 qa2H4BS9
                 nmDcB62a
             - name: MODRINTH_DOWNLOAD_DEPENDENCIES
-              value: required
+              value: none
             - name: MODRINTH_ALLOWED_VERSION_TYPE
               value: "beta"
             - name: MODRINTH_EXCLUDE_FILES
