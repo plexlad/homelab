@@ -38,6 +38,8 @@ spec:
               value: 8G
             - name: INIT_MEMORY
               value: 6G
+            - name: SEED
+              value: "-4347335702964343897"
             - name: JVM_XX_OPTS  # tuned G1GC flags for modded Minecraft
               value: >-
                 -XX:+UseG1GC
