@@ -54,7 +54,7 @@ spec:
             - name: TZ
               value: America/Denver
             - name: ONLINE_MODE
-              value: "FALSE"
+              value: "TRUE"
             - name: MOTD
               valueFrom:
                 configMapKeyRef:
