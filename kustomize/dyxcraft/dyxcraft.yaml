@@ -176,7 +176,6 @@ spec:
                 cO40ZIg3
                 1Ro7m06l
                 Kaov2qgi
-                L1k78Y2G
             - name: MODRINTH_DOWNLOAD_DEPENDENCIES
               value: none
             - name: MODRINTH_ALLOWED_VERSION_TYPE
