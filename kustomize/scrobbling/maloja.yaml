@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: maloja
+  labels:
+    app.kubernetes.io/name: maloja
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: maloja
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: maloja
+    spec:
+      containers:
+        - name: maloja
+          image: krateng/maloja:3.2.4
+          env:
+            - name: MALOJA_SKIP_SETUP
+              value: "1"
+            - name: MALOJA_FORCE_PASSWORD
+              value: "password"
+          ports:
+            - containerPort: 42010
+              protocol: TCP
+          volumeMounts:
+            - name: maloja
+              mountPath: "/maloja"
+          resources:
+            limits:
+              memory: "1Gi"
+              cpu: "200m"
+            requests:
+              memory: "1Gi"
+              cpu: "100m"
+      volumes:
+        - name: maloja
+          persistentVolumeClaim:
+            claimName: maloja
+      restartPolicy: Always
