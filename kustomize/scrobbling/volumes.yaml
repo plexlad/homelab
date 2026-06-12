@@ -34,3 +34,40 @@ spec:
   selector:
     matchLabels:
       app.kubernetes.io/name: maloja
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: multiscrobbler
+  labels:
+    app.kubernetes.io/name: multiscrobbler
+spec:
+  storageClassName: ""
+  volumeMode: Filesystem
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  nfs:
+    server: 100.71.139.6
+    path: /export/data/multiscrobbler
+  mountOptions:
+    - hard
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: multiscrobbler
+  labels:
+    app.kubernetes.io/name: multiscrobbler
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: ""
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: multiscrobbler

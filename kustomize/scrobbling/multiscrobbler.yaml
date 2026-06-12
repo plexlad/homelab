@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: multiscrobbler
+  labels:
+    app.kubernetes.io/name: multiscrobbler
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: multiscrobbler
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: multiscrobbler
+    spec:
+      containers:
+        - name: multiscrobbler
+          image: foxxmd/multi-scrobbler:0.14.1
+          env:
+            - name: TZ
+              value: "America/Denver"
+            - name: BASE_URL
+              value: "http://multiscrobbler"
+            - name: MALOJA_URL
+              value: http://maloja
+            - name: MALOJA_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: maloja
+                  key: api-key
+            - name: MALOJA_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: maloja
+                  key: name
+          ports:
+            - containerPort: 9078
+              protocol: TCP
+          volumeMounts:
+            - name: multiscrobbler
+              mountPath: "/config"
+          resources:
+            limits:
+              memory: "512Mi"
+              cpu: "200m"
+            requests:
+              memory: "256Mi"
+              cpu: "50m"
+          tty: true
+      volumes:
+        - name: multiscrobbler
+          persistentVolumeClaim:
+            claimName: multiscrobbler
+      restartPolicy: Always
