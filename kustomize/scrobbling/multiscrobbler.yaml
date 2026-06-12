@@ -23,17 +23,22 @@ spec:
             - name: BASE_URL
               value: "http://multiscrobbler"
             - name: MALOJA_URL
-              value: http://maloja
+              value: "http://maloja"
             - name: MALOJA_API_KEY
               valueFrom:
                 secretKeyRef:
                   name: maloja
                   key: api-key
-            - name: MALOJA_NAME
+            - name: SOURCE_LZ_TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: maloja
-                  key: name
+                  name: lz
+                  key: api-key
+            - name: SOURCE_LZ_USER
+              valueFrom:
+                secretKeyRef:
+                  name: lz
+                  key: user
           ports:
             - containerPort: 9078
               protocol: TCP
