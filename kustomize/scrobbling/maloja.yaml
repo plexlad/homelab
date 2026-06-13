@@ -21,13 +21,18 @@ spec:
             - name: MALOJA_SKIP_SETUP
               value: "1"
             - name: MALOJA_FORCE_PASSWORD
-              value: "password"
+              valueFrom:
+                secretKeyRef:
+                  name: maloja
+                  key: password
+            - name: MALOJA_DATA_DIRECTORY
+              value: "/data"
           ports:
             - containerPort: 42010
               protocol: TCP
           volumeMounts:
             - name: maloja
-              mountPath: "/maloja"
+              mountPath: "/data"
           resources:
             limits:
               memory: "1Gi"
