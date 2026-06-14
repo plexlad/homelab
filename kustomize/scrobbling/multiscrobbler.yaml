@@ -51,6 +51,16 @@ spec:
                 secretKeyRef:
                   name: subsonic
                   key: password
+            - name: DISCORD_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: discord
+                  key: token
+            - name: DISCORD_APPLICATION_ID
+              valueFrom:
+                secretKeyRef:
+                  name: discord
+                  key: app_id
           ports:
             - containerPort: 9078
               protocol: TCP
