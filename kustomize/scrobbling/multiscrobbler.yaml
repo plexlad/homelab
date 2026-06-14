@@ -39,6 +39,18 @@ spec:
                 secretKeyRef:
                   name: lz
                   key: user
+            - name: SUBSONIC_URL
+              value: "http://navidrome"
+            - name: SUBSONIC_USER
+              valueFrom:
+                secretKeyRef:
+                  name: subsonic
+                  key: user
+            - name: SUBSONIC_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: subsonic
+                  key: password
           ports:
             - containerPort: 9078
               protocol: TCP
