@@ -1,0 +1,101 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: miniflux-secrets
+  namespace: rss
+type: Opaque
+stringData:
+  POSTGRES_USER: miniflux
+  POSTGRES_PASSWORD: changeme-strong-password
+  POSTGRES_DB: miniflux
+  ADMIN_USERNAME: admin
+  ADMIN_PASSWORD: changeme-admin-password
+  DATABASE_URL: "postgres://miniflux:changeme-strong-password@miniflux-db:5432/miniflux?sslmode=disable"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: miniflux-db
+  namespace: rss
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: miniflux-db
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: miniflux-db
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:15-alpine
+          ports:
+            - containerPort: 5432
+          envFrom:
+            - secretRef:
+                name: miniflux-secrets
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+              subPath: postgres
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "miniflux"]
+            initialDelaySeconds: 5
+            periodSeconds: 5
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: miniflux-db-pvc
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: miniflux
+  namespace: rss
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: miniflux
+  template:
+    metadata:
+      labels:
+        app: miniflux
+    spec:
+      initContainers:
+        - name: migrate
+          image: miniflux/miniflux:latest
+          args: ["miniflux", "-migrate"]
+          envFrom:
+            - secretRef:
+                name: miniflux-secrets
+          env:
+            - name: CREATE_ADMIN
+              value: "1"
+      containers:
+        - name: miniflux
+          image: miniflux/miniflux:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: miniflux-secrets
+          env:
+            - name: RUN_MIGRATIONS
+              value: "0"
+          readinessProbe:
+            httpGet:
+              path: /healthcheck
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthcheck
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 30
