@@ -40,7 +40,7 @@ spec:
                   name: lz
                   key: user
             - name: SUBSONIC_URL
-              value: "http://navidrome"
+              value: "http://navidrome.navidrome.svc.cluster.local"
             - name: SUBSONIC_USER
               valueFrom:
                 secretKeyRef:
