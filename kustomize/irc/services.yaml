@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: soju
+  namespace: rss
+  annotations:
+    tailscale.com/expose: "true"
+    tailscale.com/hostname: soju
+spec:
+  selector:
+    app: soju
+  type: LoadBalancer
+  loadBalancerClass: tailscale
+  ports:
+    - port: 6667
+      targetPort: 6667

@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: soju-config
+data:
+  config: |
+    hostname soju
+    db sqlite3 /var/lib/soju/main.db
+    message-store fs /var/lib/soju/logs/
+    listen unix+admin://
+    listen irc+insecure://0.0.0.0:6667

@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: soju
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: soju
+  template:
+    metadata:
+      labels:
+        app: soju
+    spec:
+      containers:
+        - name: soju
+          image: codeberg.org/emersion/soju:latest
+          args: ["-config", "/etc/soju/config"]
+          ports:
+            - containerPort: 6667
+          volumeMounts:
+            - name: config
+              mountPath: /etc/soju
+            - name: data
+              mountPath: /var/lib/soju
+      volumes:
+        - name: config
+          configMap:
+            name: soju-config
+        - name: data
+          persistentVolumeClaim:
+            claimName: soju-data
